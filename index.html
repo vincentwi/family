@@ -2235,6 +2235,32 @@
                 <p id="tierInsightText">Middle-class lifestyle with standard 3BR housing, public K-12 education, in-state or nearby college, daycare or part-time help, moderate food budget, employer healthcare, one family vehicle, and typical extracurriculars.</p>
             </div>
 
+            <!-- Life & Career Milestones Timeline -->
+            <div class="kc-card" style="margin-top: 0.75rem;">
+                <div class="kc-card-header" style="cursor: pointer;" onclick="this.parentElement.classList.toggle('collapsed')">
+                    <h2>📅 Life & Career Milestones</h2>
+                    <span class="collapse-arrow">▼</span>
+                </div>
+                <div class="kc-card-content">
+                    <p class="kc-helper-text" style="margin-bottom: 0.75rem;">Key life events and their estimated financial impact over your planning horizon.</p>
+                    <div class="kc-table-container" style="max-height: 400px; overflow-y: auto;">
+                        <table class="kc-table" style="font-size: 0.8rem;">
+                            <thead style="position: sticky; top: 0; background: #1e293b;">
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Age</th>
+                                    <th>Event</th>
+                                    <th>Est. Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody id="milestoneTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Sources Section -->
             <div class="kc-sources">
                 <button class="kc-sources-toggle" onclick="toggleSources(this)">
@@ -2384,6 +2410,7 @@ const state = {
     // Career Progression
     careerProgressionEnabled: true,
     careerPath: 'corporate',
+    profession: 'median',
     currentAge: 30,
     startingSalary: 85000,
     annualRaisePct: 3.5,
@@ -2822,6 +2849,284 @@ const tierInsightTexts = {
     elite: 'Ultra-high-net-worth family. Prime Manhattan/Singapore location, elite schools (Dalton, Trinity, UWCSEA), multiple household staff, private chef, chauffeur service, unlimited activities and travel, designer everything. The "money is no object" tier.'
 };
 
+// ============================================================================
+// LIFE MILESTONES - Comprehensive list of child and family events
+// ============================================================================
+const lifeMilestones = {
+    // Birth & Baby
+    birth: { cost: 5000, description: 'Hospital costs, initial setup', age: 0, category: 'birth' },
+    baptism_christening: { cost: 1500, description: 'Baptism/Christening ceremony', age: 0, category: 'religious' },
+
+    // Early Childhood
+    first_birthday: { cost: 800, description: 'First birthday celebration', age: 1, category: 'celebration' },
+    daycare_start: { cost: 0, description: 'Daycare begins', age: 1, category: 'education' },
+    preschool_start: { cost: 0, description: 'Preschool begins', age: 3, category: 'education' },
+
+    // School Age
+    kindergarten_start: { cost: 500, description: 'Kindergarten start', age: 5, category: 'education' },
+    first_communion: { cost: 2000, description: 'First Communion (Catholic)', age: 7, category: 'religious' },
+
+    // Pre-Teen Milestones
+    bar_mitzvah: { cost: 25000, description: 'Bar/Bat Mitzvah celebration', age: 13, category: 'religious' },
+    quinceanera: { cost: 15000, description: 'Quinceañera celebration', age: 15, category: 'cultural' },
+    confirmation: { cost: 1500, description: 'Religious confirmation', age: 14, category: 'religious' },
+
+    // Teen Milestones
+    high_school_start: { cost: 800, description: 'High school begins', age: 14, category: 'education' },
+    drivers_license: { cost: 3000, description: 'Driving lessons, permit, license', age: 16, category: 'teen' },
+    first_car: { cost: 18000, description: 'First car purchase', age: 16, category: 'teen' },
+    sweet_sixteen: { cost: 8000, description: 'Sweet 16 party', age: 16, category: 'celebration' },
+    prom_junior: { cost: 800, description: 'Junior prom', age: 17, category: 'celebration' },
+    prom_senior: { cost: 1200, description: 'Senior prom', age: 18, category: 'celebration' },
+    sat_prep: { cost: 3000, description: 'SAT/ACT prep courses', age: 17, category: 'education' },
+    college_applications: { cost: 2500, description: 'College application fees & visits', age: 17, category: 'education' },
+
+    // College Transition
+    college_send_off: { cost: 5000, description: 'Dorm setup, move-in costs', age: 18, category: 'education' },
+    college_graduation: { cost: 3000, description: 'Graduation celebration', age: 22, category: 'education' },
+
+    // Optional/Cultural
+    debutante_ball: { cost: 12000, description: 'Cotillion/debutante (if applicable)', age: 18, category: 'cultural' }
+};
+
+// Career milestones for income tracking
+const careerMilestones = {
+    annual_raise: { description: 'Annual merit raise', recurring: true, pctImpact: 3.5 },
+    first_promotion: { description: 'First promotion', yearsIn: 2, pctImpact: 15 },
+    job_change_1: { description: 'Job change with raise', yearsIn: 3, pctImpact: 18 },
+    promotion_2: { description: 'Second promotion', yearsIn: 5, pctImpact: 15 },
+    job_change_2: { description: 'Second job change', yearsIn: 7, pctImpact: 20 },
+    senior_role: { description: 'Senior/Lead role', yearsIn: 8, pctImpact: 20 },
+    promotion_3: { description: 'Manager promotion', yearsIn: 10, pctImpact: 25 },
+    job_change_3: { description: 'Director-level move', yearsIn: 12, pctImpact: 25 },
+    promotion_4: { description: 'Senior Manager', yearsIn: 14, pctImpact: 20 },
+    peak_earnings: { description: 'Peak earning years begin', yearsIn: 16, pctImpact: 15 },
+    promotion_5: { description: 'VP/Executive role', yearsIn: 18, pctImpact: 30 },
+    late_career: { description: 'Late career plateau', yearsIn: 22, pctImpact: 5 }
+};
+
+// ============================================================================
+// PROFESSION DATA - Career paths with realistic progression
+// ============================================================================
+const professionCategories = {
+    technology: { label: 'Technology', professions: ['software_engineer', 'data_scientist', 'product_manager'] },
+    finance: { label: 'Finance & Business', professions: ['investment_banker', 'financial_analyst', 'management_consultant', 'accountant'] },
+    healthcare: { label: 'Healthcare', professions: ['physician', 'nurse_practitioner', 'pharmacist', 'dentist'] },
+    legal: { label: 'Legal', professions: ['corporate_lawyer', 'public_defender'] },
+    trades: { label: 'Skilled Trades', professions: ['electrician', 'plumber', 'hvac_technician', 'carpenter'] },
+    education: { label: 'Education', professions: ['teacher_k12', 'professor'] },
+    creative: { label: 'Creative & Media', professions: ['marketing_manager', 'graphic_designer'] },
+    government: { label: 'Government & Public', professions: ['federal_employee', 'police_officer', 'firefighter'] },
+    construction: { label: 'Construction & Engineering', professions: ['civil_engineer', 'construction_manager'] }
+};
+
+const professions = {
+    median: {
+        label: 'Median Worker (Default)',
+        category: 'general',
+        startingSalary: { p20: 35000, p40: 50000, p50: 65000, p60: 80000, p80: 110000, p95: 160000, elite: 250000 },
+        annualRaise: 3.5, promotionCadence: 3, promotionRaise: 12, jobChangeCadence: 4, jobChangeRaise: 15,
+        bonusTarget: 8, equityCommon: false, typicalEquity: 0, layoffRisk: 4
+    },
+    software_engineer: {
+        label: 'Software Engineer',
+        category: 'technology',
+        startingSalary: { p20: 65000, p40: 85000, p50: 110000, p60: 130000, p80: 180000, p95: 280000, elite: 450000 },
+        annualRaise: 4.5, promotionCadence: 2.5, promotionRaise: 18, jobChangeCadence: 3, jobChangeRaise: 22,
+        bonusTarget: 15, equityCommon: true, typicalEquity: 25000, layoffRisk: 8
+    },
+    data_scientist: {
+        label: 'Data Scientist',
+        category: 'technology',
+        startingSalary: { p20: 70000, p40: 90000, p50: 120000, p60: 145000, p80: 200000, p95: 300000, elite: 500000 },
+        annualRaise: 5, promotionCadence: 3, promotionRaise: 20, jobChangeCadence: 3, jobChangeRaise: 25,
+        bonusTarget: 18, equityCommon: true, typicalEquity: 30000, layoffRisk: 7
+    },
+    product_manager: {
+        label: 'Product Manager',
+        category: 'technology',
+        startingSalary: { p20: 60000, p40: 80000, p50: 105000, p60: 130000, p80: 180000, p95: 280000, elite: 450000 },
+        annualRaise: 4, promotionCadence: 3, promotionRaise: 22, jobChangeCadence: 3, jobChangeRaise: 20,
+        bonusTarget: 15, equityCommon: true, typicalEquity: 20000, layoffRisk: 6
+    },
+    investment_banker: {
+        label: 'Investment Banker',
+        category: 'finance',
+        startingSalary: { p20: 85000, p40: 110000, p50: 150000, p60: 200000, p80: 350000, p95: 600000, elite: 1500000 },
+        annualRaise: 5, promotionCadence: 2, promotionRaise: 40, jobChangeCadence: 3, jobChangeRaise: 35,
+        bonusTarget: 100, equityCommon: false, typicalEquity: 0, layoffRisk: 12
+    },
+    financial_analyst: {
+        label: 'Financial Analyst',
+        category: 'finance',
+        startingSalary: { p20: 50000, p40: 65000, p50: 80000, p60: 95000, p80: 130000, p95: 200000, elite: 350000 },
+        annualRaise: 4, promotionCadence: 3, promotionRaise: 15, jobChangeCadence: 4, jobChangeRaise: 18,
+        bonusTarget: 20, equityCommon: false, typicalEquity: 0, layoffRisk: 5
+    },
+    management_consultant: {
+        label: 'Management Consultant',
+        category: 'finance',
+        startingSalary: { p20: 70000, p40: 90000, p50: 120000, p60: 150000, p80: 220000, p95: 400000, elite: 800000 },
+        annualRaise: 5, promotionCadence: 2, promotionRaise: 25, jobChangeCadence: 3, jobChangeRaise: 30,
+        bonusTarget: 30, equityCommon: false, typicalEquity: 0, layoffRisk: 8
+    },
+    accountant: {
+        label: 'Accountant/CPA',
+        category: 'finance',
+        startingSalary: { p20: 45000, p40: 55000, p50: 70000, p60: 85000, p80: 120000, p95: 180000, elite: 300000 },
+        annualRaise: 3, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 5, jobChangeRaise: 15,
+        bonusTarget: 10, equityCommon: false, typicalEquity: 0, layoffRisk: 3
+    },
+    physician: {
+        label: 'Physician',
+        category: 'healthcare',
+        startingSalary: { p20: 180000, p40: 220000, p50: 280000, p60: 350000, p80: 450000, p95: 600000, elite: 1000000 },
+        annualRaise: 3, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 7, jobChangeRaise: 15,
+        bonusTarget: 15, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    nurse_practitioner: {
+        label: 'Nurse Practitioner',
+        category: 'healthcare',
+        startingSalary: { p20: 85000, p40: 100000, p50: 115000, p60: 130000, p80: 150000, p95: 180000, elite: 220000 },
+        annualRaise: 3, promotionCadence: 5, promotionRaise: 8, jobChangeCadence: 5, jobChangeRaise: 12,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    pharmacist: {
+        label: 'Pharmacist',
+        category: 'healthcare',
+        startingSalary: { p20: 100000, p40: 115000, p50: 130000, p60: 145000, p80: 160000, p95: 180000, elite: 220000 },
+        annualRaise: 2.5, promotionCadence: 5, promotionRaise: 8, jobChangeCadence: 6, jobChangeRaise: 10,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 2
+    },
+    dentist: {
+        label: 'Dentist',
+        category: 'healthcare',
+        startingSalary: { p20: 120000, p40: 150000, p50: 180000, p60: 220000, p80: 280000, p95: 400000, elite: 700000 },
+        annualRaise: 3, promotionCadence: 6, promotionRaise: 15, jobChangeCadence: 8, jobChangeRaise: 20,
+        bonusTarget: 10, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    corporate_lawyer: {
+        label: 'Corporate Lawyer',
+        category: 'legal',
+        startingSalary: { p20: 80000, p40: 120000, p50: 180000, p60: 225000, p80: 350000, p95: 600000, elite: 1200000 },
+        annualRaise: 5, promotionCadence: 2, promotionRaise: 20, jobChangeCadence: 4, jobChangeRaise: 25,
+        bonusTarget: 40, equityCommon: false, typicalEquity: 0, layoffRisk: 5
+    },
+    public_defender: {
+        label: 'Public Defender',
+        category: 'legal',
+        startingSalary: { p20: 50000, p40: 60000, p50: 70000, p60: 80000, p80: 95000, p95: 120000, elite: 150000 },
+        annualRaise: 2.5, promotionCadence: 4, promotionRaise: 8, jobChangeCadence: 6, jobChangeRaise: 10,
+        bonusTarget: 0, equityCommon: false, typicalEquity: 0, layoffRisk: 2
+    },
+    electrician: {
+        label: 'Electrician',
+        category: 'trades',
+        startingSalary: { p20: 40000, p40: 55000, p50: 70000, p60: 85000, p80: 110000, p95: 140000, elite: 200000 },
+        annualRaise: 3, promotionCadence: 4, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 12,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 4
+    },
+    plumber: {
+        label: 'Plumber',
+        category: 'trades',
+        startingSalary: { p20: 38000, p40: 52000, p50: 65000, p60: 80000, p80: 105000, p95: 135000, elite: 180000 },
+        annualRaise: 3, promotionCadence: 4, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 12,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 3
+    },
+    hvac_technician: {
+        label: 'HVAC Technician',
+        category: 'trades',
+        startingSalary: { p20: 35000, p40: 48000, p50: 60000, p60: 75000, p80: 95000, p95: 120000, elite: 160000 },
+        annualRaise: 3, promotionCadence: 4, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 12,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 3
+    },
+    carpenter: {
+        label: 'Carpenter',
+        category: 'trades',
+        startingSalary: { p20: 32000, p40: 45000, p50: 55000, p60: 68000, p80: 85000, p95: 110000, elite: 150000 },
+        annualRaise: 2.5, promotionCadence: 5, promotionRaise: 8, jobChangeCadence: 5, jobChangeRaise: 10,
+        bonusTarget: 3, equityCommon: false, typicalEquity: 0, layoffRisk: 6
+    },
+    teacher_k12: {
+        label: 'K-12 Teacher',
+        category: 'education',
+        startingSalary: { p20: 38000, p40: 48000, p50: 58000, p60: 68000, p80: 85000, p95: 105000, elite: 130000 },
+        annualRaise: 2, promotionCadence: 5, promotionRaise: 8, jobChangeCadence: 8, jobChangeRaise: 10,
+        bonusTarget: 2, equityCommon: false, typicalEquity: 0, layoffRisk: 2
+    },
+    professor: {
+        label: 'University Professor',
+        category: 'education',
+        startingSalary: { p20: 55000, p40: 70000, p50: 90000, p60: 115000, p80: 150000, p95: 200000, elite: 350000 },
+        annualRaise: 2.5, promotionCadence: 6, promotionRaise: 15, jobChangeCadence: 10, jobChangeRaise: 20,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 3
+    },
+    marketing_manager: {
+        label: 'Marketing Manager',
+        category: 'creative',
+        startingSalary: { p20: 45000, p40: 60000, p50: 80000, p60: 100000, p80: 140000, p95: 200000, elite: 350000 },
+        annualRaise: 4, promotionCadence: 3, promotionRaise: 15, jobChangeCadence: 3, jobChangeRaise: 18,
+        bonusTarget: 15, equityCommon: false, typicalEquity: 5000, layoffRisk: 7
+    },
+    graphic_designer: {
+        label: 'Graphic Designer',
+        category: 'creative',
+        startingSalary: { p20: 35000, p40: 45000, p50: 55000, p60: 68000, p80: 90000, p95: 120000, elite: 180000 },
+        annualRaise: 3, promotionCadence: 4, promotionRaise: 10, jobChangeCadence: 3, jobChangeRaise: 15,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 6
+    },
+    federal_employee: {
+        label: 'Federal Employee (GS)',
+        category: 'government',
+        startingSalary: { p20: 40000, p40: 55000, p50: 75000, p60: 95000, p80: 130000, p95: 170000, elite: 200000 },
+        annualRaise: 2, promotionCadence: 3, promotionRaise: 8, jobChangeCadence: 8, jobChangeRaise: 10,
+        bonusTarget: 3, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    police_officer: {
+        label: 'Police Officer',
+        category: 'government',
+        startingSalary: { p20: 45000, p40: 55000, p50: 70000, p60: 85000, p80: 110000, p95: 140000, elite: 180000 },
+        annualRaise: 3, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 10, jobChangeRaise: 15,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    firefighter: {
+        label: 'Firefighter',
+        category: 'government',
+        startingSalary: { p20: 42000, p40: 52000, p50: 65000, p60: 80000, p80: 100000, p95: 130000, elite: 170000 },
+        annualRaise: 3, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 10, jobChangeRaise: 15,
+        bonusTarget: 5, equityCommon: false, typicalEquity: 0, layoffRisk: 1
+    },
+    civil_engineer: {
+        label: 'Civil Engineer',
+        category: 'construction',
+        startingSalary: { p20: 55000, p40: 70000, p50: 85000, p60: 100000, p80: 130000, p95: 170000, elite: 250000 },
+        annualRaise: 3.5, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 5, jobChangeRaise: 15,
+        bonusTarget: 8, equityCommon: false, typicalEquity: 0, layoffRisk: 4
+    },
+    construction_manager: {
+        label: 'Construction Manager',
+        category: 'construction',
+        startingSalary: { p20: 50000, p40: 65000, p50: 80000, p60: 100000, p80: 140000, p95: 200000, elite: 350000 },
+        annualRaise: 4, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 4, jobChangeRaise: 18,
+        bonusTarget: 12, equityCommon: false, typicalEquity: 0, layoffRisk: 5
+    }
+};
+
+// Helper function to get profession options for dropdown
+function getProfessionOptions() {
+    const options = [{ value: 'median', label: 'Median Worker (Default)', category: 'General' }];
+    Object.keys(professionCategories).forEach(catKey => {
+        const cat = professionCategories[catKey];
+        cat.professions.forEach(profKey => {
+            const prof = professions[profKey];
+            if (prof) {
+                options.push({ value: profKey, label: prof.label, category: cat.label });
+            }
+        });
+    });
+    return options;
+}
+
 // Dynamic location insights based on number of children
 function getLocationInsight(location, numKids) {
     const insights = {
@@ -2990,9 +3295,10 @@ let incomeProgressionChart = null;  // Career income over time
 let taxBreakdownChart = null;       // Tax composition
 let allocationChart = null;         // Investment allocation glide path
 
-// Initialize
-document.addEventListener('DOMContentLoaded', function() {
+// Initialize - wait for both DOM and Chart.js
+function initializeApp() {
     try {
+        console.log('Starting KidCost Calculator initialization...');
         document.body.classList.add('kidcost-page');
 
         // Hide TOC sidebar
@@ -3011,14 +3317,47 @@ document.addEventListener('DOMContentLoaded', function() {
         setupInputListeners();
         setupCollapsibleCards();
         applyPresets();
+        applyProfessionSettings();  // Apply profession-specific settings after presets
         updateChildCountInsight();
         updateLocationInsight();
         updateSourcesSection();
-        recalculate();
+
+        // Ensure charts are created after a small delay to let canvas elements render
+        setTimeout(() => {
+            try {
+                recalculate();
+                console.log('Charts initialized successfully');
+            } catch (e) {
+                console.error('Error during recalculate:', e);
+            }
+        }, 100);
 
         console.log('KidCost Calculator initialized successfully');
     } catch (e) {
         console.error('Error initializing KidCost Calculator:', e);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if Chart.js is loaded
+    if (typeof Chart !== 'undefined') {
+        initializeApp();
+    } else {
+        // Wait for Chart.js to load
+        console.log('Waiting for Chart.js to load...');
+        let attempts = 0;
+        const checkChart = setInterval(() => {
+            attempts++;
+            if (typeof Chart !== 'undefined') {
+                clearInterval(checkChart);
+                initializeApp();
+            } else if (attempts > 50) {
+                clearInterval(checkChart);
+                console.error('Chart.js failed to load');
+                // Try to initialize anyway for non-chart functionality
+                initializeApp();
+            }
+        }, 100);
     }
 });
 
@@ -3034,19 +3373,38 @@ function toggleSources(btn) {
     content.classList.toggle('show');
 }
 
-function toggleCollapsibleCard(header) {
-    const card = header.closest('.kc-card.collapsible');
-    if (card) card.classList.toggle('collapsed');
+function toggleCollapsibleCard(element) {
+    // Handle both header element and any child element clicked
+    const header = element.closest('.kc-card-header');
+    const card = header ? header.closest('.kc-card.collapsible') : element.closest('.kc-card.collapsible');
+    if (card) {
+        card.classList.toggle('collapsed');
+        console.log('Toggled card:', card.querySelector('h2')?.textContent);
+    }
 }
 
 function setupCollapsibleCards() {
-    const headers = document.querySelectorAll('.kc-card.collapsible .kc-card-header');
-    console.log('Setting up collapsible cards, found:', headers.length, 'headers');
-    headers.forEach(header => {
-        header.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent event bubbling issues
-            toggleCollapsibleCard(header);
-        });
+    const cards = document.querySelectorAll('.kc-card.collapsible');
+    console.log('Setting up collapsible cards, found:', cards.length, 'cards');
+
+    cards.forEach(card => {
+        const header = card.querySelector('.kc-card-header');
+        if (header) {
+            // Remove any existing listeners by cloning
+            const newHeader = header.cloneNode(true);
+            header.parentNode.replaceChild(newHeader, header);
+
+            // Add click handler directly
+            newHeader.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                card.classList.toggle('collapsed');
+                console.log('Card toggled via onclick');
+            };
+
+            // Make it visually clear it's clickable
+            newHeader.style.cursor = 'pointer';
+        }
     });
 }
 
@@ -4609,12 +4967,16 @@ function recalculate() {
     const totalIncomeOverPeriod = incomeData.reduce((sum, d) => sum + d.grossIncome, 0);
     const avgGrossIncome = totalIncomeOverPeriod / incomeData.length;
     const avgAnnualSavings = state.savingsEnabled ? avgGrossIncome * (state.savingsRate / 100) : 0;
-    const requiredAfterTax = avgAnnualExpenses + avgAnnualSavings;
-    const requiredGrossIncome = requiredAfterTax / (1 - effectiveRate);
+    // Correct formula: expenses need to be covered by after-tax income
+    // Savings come from gross income directly (pre-tax 401k, etc.)
+    // Required gross = expenses / (1 - taxRate - savingsRate)
+    const savingsRateDecimal = state.savingsEnabled ? state.savingsRate / 100 : 0;
+    const afterTaxAndSavingsRate = 1 - effectiveRate - savingsRateDecimal;
+    const requiredGrossIncome = avgAnnualExpenses / Math.max(afterTaxAndSavingsRate, 0.1);
     const incomeGap = avgGrossIncome - requiredGrossIncome;
 
     safeSetText('statRequiredIncome', formatMoney(requiredGrossIncome));
-    safeSetText('statRequiredIncomeDesc', `To cover ${formatMoney(avgAnnualExpenses)}/yr expenses + ${state.savingsRate}% savings`);
+    safeSetText('statRequiredIncomeDesc', `To cover ${formatMoney(avgAnnualExpenses)}/yr expenses after ${Math.round(effectiveRate*100)}% tax + ${state.savingsRate}% savings`);
 
     const gapElement = document.getElementById('statIncomeGap');
     const gapDescEl = document.getElementById('statIncomeGapDesc');
@@ -4657,6 +5019,7 @@ function recalculate() {
 
     updateBreakdownTable(categoryTotals, finalTotal, oneTimeCosts);
     updateCharts(projectionData, categoryTotals, savingsData, incomeData, allocationData);
+    updateMilestoneTimeline(incomeData);
 }
 
 function updateTaxSavingsInsight(totalCost) {
@@ -4791,6 +5154,263 @@ function formatMoney(value) {
         return '$' + Math.round(value / 1000) + 'k';
     }
     return '$' + Math.round(value);
+}
+
+// Generate milestone timeline table with life events and career milestones
+function updateMilestoneTimeline(incomeData) {
+    const tbody = document.getElementById('milestoneTableBody');
+    if (!tbody) return;
+
+    const milestones = [];
+    const startYear = state.firstChildYear || new Date().getFullYear();
+    const startAge = state.currentAge;
+
+    // Add child birth events
+    for (let i = 0; i < state.numKids; i++) {
+        const childYear = startYear + (i * state.kidSpacing);
+        milestones.push({
+            year: childYear,
+            age: startAge + (childYear - startYear),
+            event: `👶 Child ${i + 1} Born`,
+            impact: '+$5-8k/yr childcare begins',
+            category: 'life',
+            sortPriority: 1
+        });
+    }
+
+    // Add life milestones for each child based on their birth year and cultural checkboxes
+    const culturalSettings = {
+        barMitzvah: document.getElementById('culturalJewish')?.checked,
+        quinceanera: document.getElementById('culturalLatin')?.checked,
+        firstCommunion: document.getElementById('culturalCatholic')?.checked,
+        sweetSixteen: document.getElementById('culturalSweetSixteen')?.checked
+    };
+
+    for (let kidNum = 0; kidNum < state.numKids; kidNum++) {
+        const childBirthYear = startYear + (kidNum * state.kidSpacing);
+        const kidLabel = state.numKids === 1 ? '' : ` (Child ${kidNum + 1})`;
+
+        // Universal milestones
+        const universalMilestones = [
+            { age: 5, event: `🎒 Kindergarten${kidLabel}`, impact: 'School begins', icon: '🎒' },
+            { age: 13, event: `🎉 Teen Years${kidLabel}`, impact: 'Higher costs begin', icon: '🎉' },
+            { age: 16, event: `🚗 First Car${kidLabel}`, impact: '~$18k one-time', icon: '🚗' },
+            { age: 16, event: `📝 Driver\'s License${kidLabel}`, impact: '~$3k + insurance', icon: '📝' },
+            { age: 17, event: `🎭 Junior Prom${kidLabel}`, impact: '~$800', icon: '🎭' },
+            { age: 17, event: `📚 SAT/ACT Prep${kidLabel}`, impact: '~$3k', icon: '📚' },
+            { age: 18, event: `🎓 Senior Prom${kidLabel}`, impact: '~$1.2k', icon: '🎓' },
+            { age: 18, event: `🏫 College Begins${kidLabel}`, impact: '+$30-60k/yr', icon: '🏫' },
+            { age: 22, event: `🎓 College Graduation${kidLabel}`, impact: '~$3k celebration', icon: '🎓' }
+        ];
+
+        universalMilestones.forEach(m => {
+            const eventYear = childBirthYear + m.age;
+            if (eventYear <= startYear + state.planningYears) {
+                milestones.push({
+                    year: eventYear,
+                    age: startAge + (eventYear - startYear),
+                    event: m.event,
+                    impact: m.impact,
+                    category: 'life',
+                    sortPriority: 2
+                });
+            }
+        });
+
+        // Cultural/religious milestones (based on checkbox selection)
+        if (culturalSettings.barMitzvah) {
+            const eventYear = childBirthYear + 13;
+            if (eventYear <= startYear + state.planningYears) {
+                milestones.push({
+                    year: eventYear,
+                    age: startAge + (eventYear - startYear),
+                    event: `✡️ Bar/Bat Mitzvah${kidLabel}`,
+                    impact: '~$25k celebration',
+                    category: 'cultural',
+                    sortPriority: 2
+                });
+            }
+        }
+        if (culturalSettings.quinceanera) {
+            const eventYear = childBirthYear + 15;
+            if (eventYear <= startYear + state.planningYears) {
+                milestones.push({
+                    year: eventYear,
+                    age: startAge + (eventYear - startYear),
+                    event: `💃 Quinceañera${kidLabel}`,
+                    impact: '~$15k celebration',
+                    category: 'cultural',
+                    sortPriority: 2
+                });
+            }
+        }
+        if (culturalSettings.firstCommunion) {
+            const eventYear = childBirthYear + 7;
+            if (eventYear <= startYear + state.planningYears) {
+                milestones.push({
+                    year: eventYear,
+                    age: startAge + (eventYear - startYear),
+                    event: `⛪ First Communion${kidLabel}`,
+                    impact: '~$2k celebration',
+                    category: 'cultural',
+                    sortPriority: 2
+                });
+            }
+        }
+        if (culturalSettings.sweetSixteen) {
+            const eventYear = childBirthYear + 16;
+            if (eventYear <= startYear + state.planningYears) {
+                milestones.push({
+                    year: eventYear,
+                    age: startAge + (eventYear - startYear),
+                    event: `🎂 Sweet 16${kidLabel}`,
+                    impact: '~$8k party',
+                    category: 'cultural',
+                    sortPriority: 2
+                });
+            }
+        }
+    }
+
+    // Add career milestones from incomeData events
+    if (incomeData && incomeData.length > 0) {
+        // Identify significant income events
+        let lastSalary = incomeData[0]?.primaryIncome || state.startingSalary;
+        let promotionCount = 0;
+        let jobChangeCount = 0;
+
+        incomeData.forEach((yearData, idx) => {
+            if (idx === 0) return;
+
+            const pctChange = ((yearData.primaryIncome - lastSalary) / lastSalary) * 100;
+
+            // Detect significant income changes (>10% indicates promotion or job change)
+            if (pctChange > 10) {
+                const isPromotion = idx % (state.promotionCadence || 3) === 0;
+                const isJobChange = idx % (state.jobChangeCadence || 4) === 0;
+
+                if (isPromotion && isJobChange) {
+                    jobChangeCount++;
+                    milestones.push({
+                        year: yearData.year,
+                        age: yearData.age,
+                        event: `💼 Job Change #${jobChangeCount}`,
+                        impact: `+${Math.round(pctChange)}% salary`,
+                        category: 'career',
+                        sortPriority: 3
+                    });
+                } else if (isJobChange) {
+                    jobChangeCount++;
+                    milestones.push({
+                        year: yearData.year,
+                        age: yearData.age,
+                        event: `💼 Job Change #${jobChangeCount}`,
+                        impact: `+${Math.round(pctChange)}% salary`,
+                        category: 'career',
+                        sortPriority: 3
+                    });
+                } else if (isPromotion) {
+                    promotionCount++;
+                    milestones.push({
+                        year: yearData.year,
+                        age: yearData.age,
+                        event: `📈 Promotion #${promotionCount}`,
+                        impact: `+${Math.round(pctChange)}% salary`,
+                        category: 'career',
+                        sortPriority: 3
+                    });
+                } else if (pctChange > 15) {
+                    // Significant raise even if not on cadence
+                    milestones.push({
+                        year: yearData.year,
+                        age: yearData.age,
+                        event: `💰 Major Raise`,
+                        impact: `+${Math.round(pctChange)}%`,
+                        category: 'career',
+                        sortPriority: 3
+                    });
+                }
+            }
+
+            // Add signing bonus events
+            if (yearData.signingBonus > 0) {
+                milestones.push({
+                    year: yearData.year,
+                    age: yearData.age,
+                    event: '🎁 Signing Bonus',
+                    impact: `+$${Math.round(yearData.signingBonus / 1000)}k`,
+                    category: 'career',
+                    sortPriority: 4
+                });
+            }
+
+            lastSalary = yearData.primaryIncome;
+        });
+    }
+
+    // Add fixed career progression milestones if not enough detected from income data
+    const careerMilestoneYears = [
+        { yearsIn: 2, event: '📈 First Promotion', impact: '+15% salary' },
+        { yearsIn: 3, event: '💼 Job Change', impact: '+18-20% salary' },
+        { yearsIn: 5, event: '📈 Second Promotion', impact: '+15% salary' },
+        { yearsIn: 7, event: '💼 Job Change', impact: '+20% salary' },
+        { yearsIn: 8, event: '🌟 Senior/Lead Role', impact: '+20% salary' },
+        { yearsIn: 10, event: '📈 Manager Promotion', impact: '+25% salary' },
+        { yearsIn: 12, event: '💼 Director-Level Move', impact: '+25% salary' },
+        { yearsIn: 14, event: '📈 Senior Manager', impact: '+20% salary' },
+        { yearsIn: 16, event: '⭐ Peak Earnings Begin', impact: '+15% salary' },
+        { yearsIn: 18, event: '📈 VP/Executive Role', impact: '+30% salary' },
+        { yearsIn: 22, event: '🏖️ Late Career Plateau', impact: '+5% salary' }
+    ];
+
+    // Only add these if we didn't detect enough career events
+    const careerEventsFound = milestones.filter(m => m.category === 'career').length;
+    if (careerEventsFound < 5 && state.careerPath === 'corporate') {
+        careerMilestoneYears.forEach(cm => {
+            const eventYear = startYear + cm.yearsIn;
+            if (eventYear <= startYear + state.planningYears) {
+                // Check if we already have an event for this year
+                const existing = milestones.find(m => m.year === eventYear && m.category === 'career');
+                if (!existing) {
+                    milestones.push({
+                        year: eventYear,
+                        age: startAge + cm.yearsIn,
+                        event: cm.event,
+                        impact: cm.impact,
+                        category: 'career',
+                        sortPriority: 3
+                    });
+                }
+            }
+        });
+    }
+
+    // Sort milestones by year, then by priority
+    milestones.sort((a, b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        return a.sortPriority - b.sortPriority;
+    });
+
+    // Generate table HTML with category-based styling
+    const categoryColors = {
+        life: 'rgba(34, 197, 94, 0.1)',
+        cultural: 'rgba(168, 85, 247, 0.1)',
+        career: 'rgba(59, 130, 246, 0.1)'
+    };
+
+    const html = milestones.map(m => {
+        const bgColor = categoryColors[m.category] || 'transparent';
+        return `
+            <tr style="background: ${bgColor};">
+                <td style="white-space: nowrap; font-weight: 600;">${m.year}</td>
+                <td style="text-align: center;">${m.age}</td>
+                <td>${m.event}</td>
+                <td style="color: #94a3b8;">${m.impact}</td>
+            </tr>
+        `;
+    }).join('');
+
+    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align: center; color: #64748b;">No milestones in planning horizon</td></tr>';
 }
 
 function updateBreakdownTable(totals, grandTotal, oneTime) {
