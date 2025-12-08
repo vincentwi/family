@@ -88,32 +88,23 @@
         margin-bottom: 0;
     }
 
-    .kc-card.collapsible .kc-card-header::after {
-        content: '▼';
+    .kc-card.collapsible .kc-card-header .collapse-icon {
         font-size: 0.6rem;
         color: #64748b;
         transition: transform 0.2s;
+        margin-left: auto;
     }
 
-    .kc-card.collapsible.collapsed .kc-card-header::after {
+    .kc-card.collapsible .kc-card-header .collapse-icon.rotated {
         transform: rotate(-90deg);
     }
 
     .kc-card.collapsible .kc-card-body {
-        overflow: hidden;
-        max-height: 2000px;
-        transition: max-height 0.3s ease-out, opacity 0.2s;
-        opacity: 1;
-    }
-
-    .kc-card.collapsible.collapsed .kc-card-body {
-        max-height: 0;
-        opacity: 0;
-        margin-top: 0;
-    }
-
-    .kc-card.collapsible:not(.collapsed) .kc-card-body {
         margin-top: 0.75rem;
+    }
+
+    .kc-card.collapsible .kc-card-body.hidden {
+        display: none !important;
     }
 
     .kc-card h2 {
@@ -638,9 +629,15 @@
                 <h2>Location & Lifestyle</h2>
 
                 <label style="font-size: 0.75rem; color: #94a3b8; display: block; margin-bottom: 0.4rem;">Location</label>
-                <div class="kc-toggle-group" id="locationToggle">
-                    <button class="kc-toggle-btn active" data-value="nyc">New York City</button>
+                <div class="kc-toggle-group" id="locationToggle" style="flex-wrap: wrap;">
+                    <button class="kc-toggle-btn active" data-value="nyc">NYC</button>
+                    <button class="kc-toggle-btn" data-value="sf">SF Bay</button>
+                    <button class="kc-toggle-btn" data-value="la">LA</button>
+                    <button class="kc-toggle-btn" data-value="london">London</button>
+                    <button class="kc-toggle-btn" data-value="toronto">Toronto</button>
                     <button class="kc-toggle-btn" data-value="sg">Singapore</button>
+                    <button class="kc-toggle-btn" data-value="hk">Hong Kong</button>
+                    <button class="kc-toggle-btn" data-value="sydney">Sydney</button>
                 </div>
 
                 <label style="font-size: 0.75rem; color: #94a3b8; display: block; margin-bottom: 0.4rem;">Lifestyle Percentile</label>
@@ -798,6 +795,46 @@
                     <input type="number" id="grossIncome" value="250000" min="0" step="10000">
                 </div>
                 <p class="kc-range-hint" id="incomeRangeHint">P60 NYC range: $180k-$320k (median: $250k)</p>
+
+                <!-- Dual Income Settings - Primary Location -->
+                <div class="kc-section-divider" style="margin: 1rem 0;"></div>
+                <p class="kc-helper-text" style="font-weight: 600; color: #c4b5fd; margin-bottom: 0.5rem;">Dual Income Settings</p>
+
+                <div class="kc-mute-toggle">
+                    <input type="checkbox" id="spouse2Works" checked>
+                    <label for="spouse2Works">Second earner (dual income household)</label>
+                </div>
+
+                <div id="spouse2Options">
+                    <div class="kc-input-row">
+                        <label>Spouse/Partner 2 current income</label>
+                        <span style="color: #64748b;">$</span>
+                        <input type="number" id="spouse2Income" value="100000" min="0" step="10000">
+                    </div>
+                    <p class="kc-helper-text">Current annual income of second earner</p>
+
+                    <div class="kc-input-row">
+                        <label>Spouse 2 income growth rate</label>
+                        <input type="number" id="spouse2GrowthPct" value="3" min="0" max="15" step="0.5">
+                        <span class="kc-input-unit">%</span>
+                    </div>
+
+                    <div class="kc-mute-toggle" style="margin-top: 0.75rem;">
+                        <input type="checkbox" id="spouse2TakesBreak">
+                        <label for="spouse2TakesBreak">Takes career break for childcare</label>
+                    </div>
+
+                    <div id="spouse2BreakOptions" style="margin-left: 1rem; display: none;">
+                        <div class="kc-input-row">
+                            <label>Career break duration</label>
+                            <input type="number" id="careerBreakYears" value="3" min="0" max="10" step="1">
+                            <span class="kc-input-unit">years</span>
+                        </div>
+                        <p class="kc-helper-text">Common: 1-5 years during early childhood</p>
+                    </div>
+                </div>
+
+                <div class="kc-section-divider" style="margin: 1rem 0;"></div>
 
                 <div class="kc-input-row">
                     <label>Tax strategy</label>
@@ -994,57 +1031,6 @@
                             <label>Severance (if laid off)</label>
                             <input type="number" id="severanceWeeks" value="12" min="0" max="52" step="2">
                             <span class="kc-input-unit">weeks</span>
-                        </div>
-
-                        <div class="kc-section-divider"></div>
-                        <p class="kc-helper-text" style="font-weight: 500; color: #94a3b8; margin-bottom: 0.5rem;">Dual Income Settings</p>
-
-                        <div class="kc-mute-toggle">
-                            <input type="checkbox" id="spouse2Works" checked>
-                            <label for="spouse2Works">Second earner (dual income household)</label>
-                        </div>
-
-                        <div id="spouse2Options">
-                            <div class="kc-input-row">
-                                <label>Spouse/Partner 2 current income</label>
-                                <span style="color: #64748b;">$</span>
-                                <input type="number" id="spouse2Income" value="100000" min="0" step="10000">
-                            </div>
-                            <p class="kc-helper-text">Current annual income of second earner</p>
-
-                            <div class="kc-input-row">
-                                <label>Annual income growth rate</label>
-                                <input type="number" id="spouse2GrowthPct" value="3" min="0" max="15" step="0.5">
-                                <span class="kc-input-unit">%</span>
-                            </div>
-                            <p class="kc-helper-text">Expected annual raises (2-4% typical, 5-8% fast-track)</p>
-
-                            <div class="kc-input-row">
-                                <label>Starting salary (age 25)</label>
-                                <span style="color: #64748b;">$</span>
-                                <input type="number" id="spouse2StartingSalary" value="65000" min="0" step="5000">
-                            </div>
-
-                            <div class="kc-mute-toggle" style="margin-top: 0.75rem;">
-                                <input type="checkbox" id="spouse2TakesBreak">
-                                <label for="spouse2TakesBreak">Takes career break for childcare</label>
-                            </div>
-
-                            <div id="spouse2BreakOptions" style="margin-left: 1rem;">
-                                <div class="kc-input-row">
-                                    <label>Career break duration</label>
-                                    <input type="number" id="careerBreakYears" value="3" min="0" max="10" step="1">
-                                    <span class="kc-input-unit">years</span>
-                                </div>
-                                <p class="kc-helper-text">Common: 1-5 years during early childhood. Income returns at ~85% of previous level.</p>
-
-                                <div class="kc-input-row">
-                                    <label>Maternity/Paternity leave (paid)</label>
-                                    <input type="number" id="paidParentalLeaveWeeks" value="12" min="0" max="52" step="2">
-                                    <span class="kc-input-unit">weeks</span>
-                                </div>
-                                <p class="kc-helper-text">US avg: 8-12 weeks. Tech companies: 16-26 weeks. Singapore: 16 weeks maternity.</p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -2847,6 +2833,570 @@ const tierPresets = {
             jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 400000, bonusTargetPct: 100, equityVestAnnual: 400000,
             layoffProbability: 1, spouse2Income: 350000
         }
+    },
+    // San Francisco Bay Area
+    sf: {
+        p20: {
+            grossIncome: 65000, savingsRate: 3,
+            monthlyRent: 2200, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1500,
+            k12Path: 'public', k12Annual: 0, collegePath: 'community', collegePerChild: 40000,
+            childcareType: 'none', childcareAnnual: 6000, afterschoolAnnual: 1500,
+            foodTier: 'wholesale', groceriesAnnual: 9000, diningOutMonthly: 2, diningOutCost: 45,
+            healthcareType: 'medicaid', healthPremiums: 600, healthOop: 400,
+            transportMode: 'public', transportAnnual: 2400, numVehicles: 0,
+            clothingTier: 'thrift', clothingAnnual: 800,
+            activitiesAnnual: 1000, campsAnnual: 400, vacationsAnnual: 1000, electronicsAnnual: 350, giftsAnnual: 700, miscAnnual: 300,
+            startingSalary: 40000, annualRaisePct: 2.5, promotionCadence: 5, promotionRaisePct: 8,
+            jobChangeCadence: 6, jobChangeRaisePct: 10, signingBonus: 0, bonusTargetPct: 5, equityVestAnnual: 0,
+            layoffProbability: 4, spouse2Income: 30000
+        },
+        p50: {
+            grossIncome: 220000, savingsRate: 12,
+            monthlyRent: 4500, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 1500, renovationBudget: 15000, utilitiesAnnual: 2400,
+            k12Path: 'public', k12Annual: 0, collegePath: 'instate', collegePerChild: 120000,
+            childcareType: 'daycare', childcareAnnual: 28000, afterschoolAnnual: 6000,
+            foodTier: 'moderate', groceriesAnnual: 17000, diningOutMonthly: 6, diningOutCost: 130,
+            healthcareType: 'employer', healthPremiums: 8000, healthOop: 3000,
+            transportMode: 'car', transportAnnual: 8000, numVehicles: 1,
+            clothingTier: 'standard', clothingAnnual: 3000,
+            activitiesAnnual: 6000, campsAnnual: 5000, vacationsAnnual: 8000, electronicsAnnual: 2000, giftsAnnual: 3000, miscAnnual: 1500,
+            startingSalary: 85000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 3, jobChangeRaisePct: 20, signingBonus: 20000, bonusTargetPct: 15, equityVestAnnual: 25000,
+            layoffProbability: 3, spouse2Income: 90000
+        },
+        p60: {
+            grossIncome: 350000, savingsRate: 18,
+            monthlyRent: 6500, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 3000, renovationBudget: 30000, utilitiesAnnual: 3600,
+            k12Path: 'public', k12Annual: 0, collegePath: 'outstate', collegePerChild: 200000,
+            childcareType: 'daycare', childcareAnnual: 35000, afterschoolAnnual: 8000,
+            foodTier: 'liberal', groceriesAnnual: 22000, diningOutMonthly: 8, diningOutCost: 180,
+            healthcareType: 'employer', healthPremiums: 12000, healthOop: 4000,
+            transportMode: 'car', transportAnnual: 12000, numVehicles: 2,
+            clothingTier: 'quality', clothingAnnual: 5000,
+            activitiesAnnual: 10000, campsAnnual: 8000, vacationsAnnual: 15000, electronicsAnnual: 3500, giftsAnnual: 5000, miscAnnual: 2500,
+            startingSalary: 110000, annualRaisePct: 5, promotionCadence: 2, promotionRaisePct: 20,
+            jobChangeCadence: 3, jobChangeRaisePct: 25, signingBonus: 50000, bonusTargetPct: 25, equityVestAnnual: 80000,
+            layoffProbability: 2, spouse2Income: 140000
+        },
+        p80: {
+            grossIncome: 550000, savingsRate: 22,
+            monthlyRent: 10000, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 8000, renovationBudget: 60000, utilitiesAnnual: 5000,
+            k12Path: 'private', k12Annual: 100000, collegePath: 'private', collegePerChild: 320000,
+            childcareType: 'nanny', childcareAnnual: 90000, afterschoolAnnual: 10000,
+            foodTier: 'organic', groceriesAnnual: 32000, diningOutMonthly: 12, diningOutCost: 250,
+            healthcareType: 'premium', healthPremiums: 20000, healthOop: 6000,
+            transportMode: 'car', transportAnnual: 20000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 10000,
+            activitiesAnnual: 20000, campsAnnual: 15000, vacationsAnnual: 30000, electronicsAnnual: 6000, giftsAnnual: 10000, miscAnnual: 5000,
+            startingSalary: 150000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 25,
+            jobChangeCadence: 3, jobChangeRaisePct: 30, signingBonus: 100000, bonusTargetPct: 40, equityVestAnnual: 200000,
+            layoffProbability: 2, spouse2Income: 200000
+        },
+        p95: {
+            grossIncome: 1200000, savingsRate: 28,
+            monthlyRent: 18000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 20000, renovationBudget: 120000, utilitiesAnnual: 8000,
+            k12Path: 'elite', k12Annual: 150000, collegePath: 'ivy', collegePerChild: 400000,
+            childcareType: 'premium', childcareAnnual: 140000, afterschoolAnnual: 15000,
+            foodTier: 'organic', groceriesAnnual: 45000, diningOutMonthly: 16, diningOutCost: 350,
+            healthcareType: 'concierge', healthPremiums: 35000, healthOop: 10000,
+            transportMode: 'car', transportAnnual: 40000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 25000,
+            activitiesAnnual: 40000, campsAnnual: 30000, vacationsAnnual: 60000, electronicsAnnual: 12000, giftsAnnual: 20000, miscAnnual: 10000,
+            startingSalary: 200000, annualRaisePct: 7, promotionCadence: 2, promotionRaisePct: 30,
+            jobChangeCadence: 3, jobChangeRaisePct: 35, signingBonus: 200000, bonusTargetPct: 60, equityVestAnnual: 500000,
+            layoffProbability: 1, spouse2Income: 350000
+        },
+        elite: {
+            grossIncome: 4000000, savingsRate: 35,
+            monthlyRent: 35000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 40000, renovationBudget: 200000, utilitiesAnnual: 15000,
+            k12Path: 'elite', k12Annual: 180000, collegePath: 'ivy', collegePerChild: 500000,
+            childcareType: 'premium', childcareAnnual: 200000, afterschoolAnnual: 25000,
+            foodTier: 'organic', groceriesAnnual: 60000, diningOutMonthly: 20, diningOutCost: 500,
+            healthcareType: 'concierge', healthPremiums: 50000, healthOop: 15000,
+            transportMode: 'chauffeur', transportAnnual: 100000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 50000,
+            activitiesAnnual: 80000, campsAnnual: 60000, vacationsAnnual: 150000, electronicsAnnual: 25000, giftsAnnual: 40000, miscAnnual: 20000,
+            hasPrivateChef: true, privateChefAnnual: 150000,
+            startingSalary: 300000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 600000, bonusTargetPct: 100, equityVestAnnual: 1000000,
+            layoffProbability: 1, spouse2Income: 500000
+        }
+    },
+    // Los Angeles
+    la: {
+        p20: {
+            grossIncome: 55000, savingsRate: 3,
+            monthlyRent: 1800, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1400,
+            k12Path: 'public', k12Annual: 0, collegePath: 'community', collegePerChild: 35000,
+            childcareType: 'none', childcareAnnual: 5000, afterschoolAnnual: 1200,
+            foodTier: 'wholesale', groceriesAnnual: 8000, diningOutMonthly: 2, diningOutCost: 40,
+            healthcareType: 'medicaid', healthPremiums: 500, healthOop: 350,
+            transportMode: 'car', transportAnnual: 5000, numVehicles: 1,
+            clothingTier: 'thrift', clothingAnnual: 700,
+            activitiesAnnual: 800, campsAnnual: 300, vacationsAnnual: 800, electronicsAnnual: 300, giftsAnnual: 600, miscAnnual: 250,
+            startingSalary: 35000, annualRaisePct: 2.5, promotionCadence: 5, promotionRaisePct: 8,
+            jobChangeCadence: 6, jobChangeRaisePct: 10, signingBonus: 0, bonusTargetPct: 5, equityVestAnnual: 0,
+            layoffProbability: 4, spouse2Income: 25000
+        },
+        p50: {
+            grossIncome: 150000, savingsRate: 10,
+            monthlyRent: 3500, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 1200, renovationBudget: 12000, utilitiesAnnual: 2000,
+            k12Path: 'public', k12Annual: 0, collegePath: 'instate', collegePerChild: 100000,
+            childcareType: 'daycare', childcareAnnual: 20000, afterschoolAnnual: 5000,
+            foodTier: 'moderate', groceriesAnnual: 14000, diningOutMonthly: 5, diningOutCost: 100,
+            healthcareType: 'employer', healthPremiums: 7000, healthOop: 2500,
+            transportMode: 'car', transportAnnual: 10000, numVehicles: 2,
+            clothingTier: 'standard', clothingAnnual: 2500,
+            activitiesAnnual: 4500, campsAnnual: 4000, vacationsAnnual: 6000, electronicsAnnual: 1500, giftsAnnual: 2500, miscAnnual: 1200,
+            startingSalary: 55000, annualRaisePct: 3.5, promotionCadence: 3, promotionRaisePct: 12,
+            jobChangeCadence: 4, jobChangeRaisePct: 15, signingBonus: 8000, bonusTargetPct: 12, equityVestAnnual: 5000,
+            layoffProbability: 3, spouse2Income: 60000
+        },
+        p60: {
+            grossIncome: 250000, savingsRate: 15,
+            monthlyRent: 5000, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 2500, renovationBudget: 25000, utilitiesAnnual: 3000,
+            k12Path: 'mixed', k12Annual: 25000, collegePath: 'outstate', collegePerChild: 180000,
+            childcareType: 'daycare', childcareAnnual: 28000, afterschoolAnnual: 7000,
+            foodTier: 'liberal', groceriesAnnual: 20000, diningOutMonthly: 8, diningOutCost: 150,
+            healthcareType: 'employer', healthPremiums: 10000, healthOop: 3500,
+            transportMode: 'car', transportAnnual: 15000, numVehicles: 2,
+            clothingTier: 'quality', clothingAnnual: 4000,
+            activitiesAnnual: 8000, campsAnnual: 6500, vacationsAnnual: 12000, electronicsAnnual: 3000, giftsAnnual: 4500, miscAnnual: 2000,
+            startingSalary: 75000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 4, jobChangeRaisePct: 18, signingBonus: 20000, bonusTargetPct: 18, equityVestAnnual: 20000,
+            layoffProbability: 2, spouse2Income: 100000
+        },
+        p80: {
+            grossIncome: 450000, savingsRate: 20,
+            monthlyRent: 8500, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 6000, renovationBudget: 50000, utilitiesAnnual: 4500,
+            k12Path: 'private', k12Annual: 80000, collegePath: 'private', collegePerChild: 300000,
+            childcareType: 'nanny', childcareAnnual: 75000, afterschoolAnnual: 9000,
+            foodTier: 'organic', groceriesAnnual: 28000, diningOutMonthly: 10, diningOutCost: 220,
+            healthcareType: 'premium', healthPremiums: 18000, healthOop: 5000,
+            transportMode: 'car', transportAnnual: 25000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 8000,
+            activitiesAnnual: 15000, campsAnnual: 12000, vacationsAnnual: 25000, electronicsAnnual: 5000, giftsAnnual: 8000, miscAnnual: 4000,
+            startingSalary: 120000, annualRaisePct: 5, promotionCadence: 2, promotionRaisePct: 22,
+            jobChangeCadence: 3, jobChangeRaisePct: 25, signingBonus: 60000, bonusTargetPct: 35, equityVestAnnual: 80000,
+            layoffProbability: 2, spouse2Income: 160000
+        },
+        p95: {
+            grossIncome: 1000000, savingsRate: 26,
+            monthlyRent: 16000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 15000, renovationBudget: 100000, utilitiesAnnual: 7000,
+            k12Path: 'elite', k12Annual: 130000, collegePath: 'ivy', collegePerChild: 380000,
+            childcareType: 'premium', childcareAnnual: 120000, afterschoolAnnual: 14000,
+            foodTier: 'organic', groceriesAnnual: 40000, diningOutMonthly: 14, diningOutCost: 300,
+            healthcareType: 'concierge', healthPremiums: 30000, healthOop: 8000,
+            transportMode: 'car', transportAnnual: 35000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 20000,
+            activitiesAnnual: 35000, campsAnnual: 25000, vacationsAnnual: 50000, electronicsAnnual: 10000, giftsAnnual: 18000, miscAnnual: 8000,
+            startingSalary: 180000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 28,
+            jobChangeCadence: 3, jobChangeRaisePct: 32, signingBonus: 150000, bonusTargetPct: 55, equityVestAnnual: 300000,
+            layoffProbability: 1, spouse2Income: 280000
+        },
+        elite: {
+            grossIncome: 3500000, savingsRate: 32,
+            monthlyRent: 30000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 35000, renovationBudget: 180000, utilitiesAnnual: 12000,
+            k12Path: 'elite', k12Annual: 160000, collegePath: 'ivy', collegePerChild: 450000,
+            childcareType: 'premium', childcareAnnual: 180000, afterschoolAnnual: 22000,
+            foodTier: 'organic', groceriesAnnual: 55000, diningOutMonthly: 18, diningOutCost: 450,
+            healthcareType: 'concierge', healthPremiums: 45000, healthOop: 12000,
+            transportMode: 'chauffeur', transportAnnual: 90000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 45000,
+            activitiesAnnual: 70000, campsAnnual: 50000, vacationsAnnual: 120000, electronicsAnnual: 22000, giftsAnnual: 35000, miscAnnual: 18000,
+            hasPrivateChef: true, privateChefAnnual: 130000,
+            startingSalary: 280000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 38, signingBonus: 500000, bonusTargetPct: 100, equityVestAnnual: 800000,
+            layoffProbability: 1, spouse2Income: 450000
+        }
+    },
+    // London
+    london: {
+        p20: {
+            grossIncome: 40000, savingsRate: 3,
+            monthlyRent: 1400, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1800,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 36000,
+            childcareType: 'none', childcareAnnual: 4000, afterschoolAnnual: 1000,
+            foodTier: 'wholesale', groceriesAnnual: 6000, diningOutMonthly: 2, diningOutCost: 35,
+            healthcareType: 'medicaid', healthPremiums: 0, healthOop: 200,
+            transportMode: 'public', transportAnnual: 2000, numVehicles: 0,
+            clothingTier: 'thrift', clothingAnnual: 600,
+            activitiesAnnual: 700, campsAnnual: 300, vacationsAnnual: 800, electronicsAnnual: 300, giftsAnnual: 500, miscAnnual: 200,
+            startingSalary: 28000, annualRaisePct: 2, promotionCadence: 5, promotionRaisePct: 8,
+            jobChangeCadence: 6, jobChangeRaisePct: 10, signingBonus: 0, bonusTargetPct: 5, equityVestAnnual: 0,
+            layoffProbability: 3, spouse2Income: 20000
+        },
+        p50: {
+            grossIncome: 120000, savingsRate: 10,
+            monthlyRent: 2800, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 1000, renovationBudget: 10000, utilitiesAnnual: 2400,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 40000,
+            childcareType: 'daycare', childcareAnnual: 18000, afterschoolAnnual: 4000,
+            foodTier: 'moderate', groceriesAnnual: 10000, diningOutMonthly: 5, diningOutCost: 80,
+            healthcareType: 'employer', healthPremiums: 2000, healthOop: 500,
+            transportMode: 'public', transportAnnual: 3500, numVehicles: 0,
+            clothingTier: 'standard', clothingAnnual: 2000,
+            activitiesAnnual: 4000, campsAnnual: 3500, vacationsAnnual: 5000, electronicsAnnual: 1200, giftsAnnual: 2000, miscAnnual: 1000,
+            startingSalary: 45000, annualRaisePct: 3, promotionCadence: 3, promotionRaisePct: 12,
+            jobChangeCadence: 4, jobChangeRaisePct: 15, signingBonus: 5000, bonusTargetPct: 12, equityVestAnnual: 0,
+            layoffProbability: 2, spouse2Income: 50000
+        },
+        p60: {
+            grossIncome: 200000, savingsRate: 15,
+            monthlyRent: 4500, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 2000, renovationBudget: 20000, utilitiesAnnual: 3200,
+            k12Path: 'mixed', k12Annual: 20000, collegePath: 'regional', collegePerChild: 80000,
+            childcareType: 'nanny', childcareAnnual: 30000, afterschoolAnnual: 6000,
+            foodTier: 'liberal', groceriesAnnual: 15000, diningOutMonthly: 7, diningOutCost: 120,
+            healthcareType: 'employer', healthPremiums: 4000, healthOop: 1000,
+            transportMode: 'car', transportAnnual: 8000, numVehicles: 1,
+            clothingTier: 'quality', clothingAnnual: 3500,
+            activitiesAnnual: 7000, campsAnnual: 5500, vacationsAnnual: 10000, electronicsAnnual: 2500, giftsAnnual: 4000, miscAnnual: 1800,
+            startingSalary: 65000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 4, jobChangeRaisePct: 18, signingBonus: 15000, bonusTargetPct: 20, equityVestAnnual: 10000,
+            layoffProbability: 2, spouse2Income: 80000
+        },
+        p80: {
+            grossIncome: 400000, savingsRate: 20,
+            monthlyRent: 8000, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 5000, renovationBudget: 40000, utilitiesAnnual: 5000,
+            k12Path: 'private', k12Annual: 80000, collegePath: 'uk', collegePerChild: 150000,
+            childcareType: 'nanny', childcareAnnual: 55000, afterschoolAnnual: 8000,
+            foodTier: 'organic', groceriesAnnual: 22000, diningOutMonthly: 10, diningOutCost: 180,
+            healthcareType: 'premium', healthPremiums: 10000, healthOop: 2000,
+            transportMode: 'car', transportAnnual: 15000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 7000,
+            activitiesAnnual: 14000, campsAnnual: 10000, vacationsAnnual: 20000, electronicsAnnual: 4500, giftsAnnual: 7000, miscAnnual: 3500,
+            startingSalary: 100000, annualRaisePct: 5, promotionCadence: 2, promotionRaisePct: 20,
+            jobChangeCadence: 3, jobChangeRaisePct: 25, signingBonus: 40000, bonusTargetPct: 35, equityVestAnnual: 50000,
+            layoffProbability: 1, spouse2Income: 140000
+        },
+        p95: {
+            grossIncome: 900000, savingsRate: 25,
+            monthlyRent: 15000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 12000, renovationBudget: 80000, utilitiesAnnual: 8000,
+            k12Path: 'elite', k12Annual: 120000, collegePath: 'us_private', collegePerChild: 350000,
+            childcareType: 'premium', childcareAnnual: 100000, afterschoolAnnual: 12000,
+            foodTier: 'organic', groceriesAnnual: 35000, diningOutMonthly: 14, diningOutCost: 280,
+            healthcareType: 'concierge', healthPremiums: 25000, healthOop: 5000,
+            transportMode: 'car', transportAnnual: 30000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 18000,
+            activitiesAnnual: 30000, campsAnnual: 22000, vacationsAnnual: 45000, electronicsAnnual: 9000, giftsAnnual: 15000, miscAnnual: 7000,
+            startingSalary: 150000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 28,
+            jobChangeCadence: 3, jobChangeRaisePct: 30, signingBonus: 100000, bonusTargetPct: 60, equityVestAnnual: 200000,
+            layoffProbability: 1, spouse2Income: 250000
+        },
+        elite: {
+            grossIncome: 3000000, savingsRate: 30,
+            monthlyRent: 28000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 30000, renovationBudget: 150000, utilitiesAnnual: 12000,
+            k12Path: 'elite', k12Annual: 150000, collegePath: 'us_private', collegePerChild: 450000,
+            childcareType: 'premium', childcareAnnual: 160000, afterschoolAnnual: 20000,
+            foodTier: 'organic', groceriesAnnual: 50000, diningOutMonthly: 18, diningOutCost: 400,
+            healthcareType: 'concierge', healthPremiums: 40000, healthOop: 10000,
+            transportMode: 'chauffeur', transportAnnual: 80000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 40000,
+            activitiesAnnual: 60000, campsAnnual: 45000, vacationsAnnual: 100000, electronicsAnnual: 20000, giftsAnnual: 30000, miscAnnual: 15000,
+            hasPrivateChef: true, privateChefAnnual: 120000,
+            startingSalary: 250000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 400000, bonusTargetPct: 100, equityVestAnnual: 700000,
+            layoffProbability: 1, spouse2Income: 400000
+        }
+    },
+    // Toronto
+    toronto: {
+        p20: {
+            grossIncome: 50000, savingsRate: 3,
+            monthlyRent: 1500, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1600,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 40000,
+            childcareType: 'none', childcareAnnual: 4000, afterschoolAnnual: 1000,
+            foodTier: 'wholesale', groceriesAnnual: 6500, diningOutMonthly: 2, diningOutCost: 40,
+            healthcareType: 'medicaid', healthPremiums: 0, healthOop: 300,
+            transportMode: 'public', transportAnnual: 1800, numVehicles: 0,
+            clothingTier: 'thrift', clothingAnnual: 600,
+            activitiesAnnual: 700, campsAnnual: 300, vacationsAnnual: 900, electronicsAnnual: 300, giftsAnnual: 500, miscAnnual: 200,
+            startingSalary: 35000, annualRaisePct: 2, promotionCadence: 5, promotionRaisePct: 8,
+            jobChangeCadence: 6, jobChangeRaisePct: 10, signingBonus: 0, bonusTargetPct: 5, equityVestAnnual: 0,
+            layoffProbability: 3, spouse2Income: 25000
+        },
+        p50: {
+            grossIncome: 140000, savingsRate: 10,
+            monthlyRent: 3200, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 1000, renovationBudget: 10000, utilitiesAnnual: 2200,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 50000,
+            childcareType: 'daycare', childcareAnnual: 18000, afterschoolAnnual: 4000,
+            foodTier: 'moderate', groceriesAnnual: 11000, diningOutMonthly: 5, diningOutCost: 90,
+            healthcareType: 'employer', healthPremiums: 2000, healthOop: 600,
+            transportMode: 'public', transportAnnual: 2500, numVehicles: 0,
+            clothingTier: 'standard', clothingAnnual: 2200,
+            activitiesAnnual: 4500, campsAnnual: 4000, vacationsAnnual: 5500, electronicsAnnual: 1300, giftsAnnual: 2200, miscAnnual: 1100,
+            startingSalary: 55000, annualRaisePct: 3, promotionCadence: 3, promotionRaisePct: 12,
+            jobChangeCadence: 4, jobChangeRaisePct: 15, signingBonus: 8000, bonusTargetPct: 12, equityVestAnnual: 5000,
+            layoffProbability: 2, spouse2Income: 60000
+        },
+        p60: {
+            grossIncome: 220000, savingsRate: 15,
+            monthlyRent: 4500, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 2000, renovationBudget: 20000, utilitiesAnnual: 3000,
+            k12Path: 'mixed', k12Annual: 18000, collegePath: 'regional', collegePerChild: 80000,
+            childcareType: 'daycare', childcareAnnual: 25000, afterschoolAnnual: 6000,
+            foodTier: 'liberal', groceriesAnnual: 16000, diningOutMonthly: 7, diningOutCost: 120,
+            healthcareType: 'employer', healthPremiums: 3500, healthOop: 1000,
+            transportMode: 'car', transportAnnual: 10000, numVehicles: 1,
+            clothingTier: 'quality', clothingAnnual: 3500,
+            activitiesAnnual: 7500, campsAnnual: 6000, vacationsAnnual: 10000, electronicsAnnual: 2500, giftsAnnual: 4000, miscAnnual: 1800,
+            startingSalary: 75000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 4, jobChangeRaisePct: 18, signingBonus: 15000, bonusTargetPct: 18, equityVestAnnual: 15000,
+            layoffProbability: 2, spouse2Income: 90000
+        },
+        p80: {
+            grossIncome: 380000, savingsRate: 20,
+            monthlyRent: 7000, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 5000, renovationBudget: 35000, utilitiesAnnual: 4500,
+            k12Path: 'private', k12Annual: 60000, collegePath: 'us_public', collegePerChild: 200000,
+            childcareType: 'nanny', childcareAnnual: 55000, afterschoolAnnual: 8000,
+            foodTier: 'organic', groceriesAnnual: 22000, diningOutMonthly: 10, diningOutCost: 170,
+            healthcareType: 'premium', healthPremiums: 8000, healthOop: 2000,
+            transportMode: 'car', transportAnnual: 18000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 6500,
+            activitiesAnnual: 14000, campsAnnual: 10000, vacationsAnnual: 20000, electronicsAnnual: 4500, giftsAnnual: 7000, miscAnnual: 3500,
+            startingSalary: 100000, annualRaisePct: 5, promotionCadence: 2, promotionRaisePct: 20,
+            jobChangeCadence: 3, jobChangeRaisePct: 25, signingBonus: 40000, bonusTargetPct: 30, equityVestAnnual: 60000,
+            layoffProbability: 1, spouse2Income: 130000
+        },
+        p95: {
+            grossIncome: 800000, savingsRate: 25,
+            monthlyRent: 12000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 12000, renovationBudget: 70000, utilitiesAnnual: 7000,
+            k12Path: 'elite', k12Annual: 100000, collegePath: 'us_private', collegePerChild: 350000,
+            childcareType: 'premium', childcareAnnual: 90000, afterschoolAnnual: 12000,
+            foodTier: 'organic', groceriesAnnual: 35000, diningOutMonthly: 14, diningOutCost: 260,
+            healthcareType: 'concierge', healthPremiums: 20000, healthOop: 5000,
+            transportMode: 'car', transportAnnual: 30000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 16000,
+            activitiesAnnual: 28000, campsAnnual: 22000, vacationsAnnual: 40000, electronicsAnnual: 8000, giftsAnnual: 14000, miscAnnual: 7000,
+            startingSalary: 150000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 28,
+            jobChangeCadence: 3, jobChangeRaisePct: 30, signingBonus: 80000, bonusTargetPct: 55, equityVestAnnual: 180000,
+            layoffProbability: 1, spouse2Income: 220000
+        },
+        elite: {
+            grossIncome: 2500000, savingsRate: 30,
+            monthlyRent: 22000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 25000, renovationBudget: 120000, utilitiesAnnual: 10000,
+            k12Path: 'elite', k12Annual: 130000, collegePath: 'us_private', collegePerChild: 450000,
+            childcareType: 'premium', childcareAnnual: 140000, afterschoolAnnual: 18000,
+            foodTier: 'organic', groceriesAnnual: 48000, diningOutMonthly: 18, diningOutCost: 380,
+            healthcareType: 'concierge', healthPremiums: 35000, healthOop: 10000,
+            transportMode: 'chauffeur', transportAnnual: 70000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 35000,
+            activitiesAnnual: 55000, campsAnnual: 40000, vacationsAnnual: 90000, electronicsAnnual: 18000, giftsAnnual: 28000, miscAnnual: 14000,
+            hasPrivateChef: true, privateChefAnnual: 100000,
+            startingSalary: 220000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 350000, bonusTargetPct: 100, equityVestAnnual: 600000,
+            layoffProbability: 1, spouse2Income: 350000
+        }
+    },
+    // Hong Kong
+    hk: {
+        p20: {
+            grossIncome: 200000, savingsRate: 5,
+            monthlyRent: 12000, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 8000,
+            k12Path: 'public', k12Annual: 5000, collegePath: 'local', collegePerChild: 80000,
+            childcareType: 'none', childcareAnnual: 20000, afterschoolAnnual: 8000,
+            foodTier: 'wholesale', groceriesAnnual: 30000, diningOutMonthly: 3, diningOutCost: 150,
+            healthcareType: 'medicaid', healthPremiums: 5000, healthOop: 3000,
+            transportMode: 'public', transportAnnual: 8000, numVehicles: 0,
+            clothingTier: 'thrift', clothingAnnual: 4000,
+            activitiesAnnual: 8000, campsAnnual: 3000, vacationsAnnual: 8000, electronicsAnnual: 3000, giftsAnnual: 5000, miscAnnual: 2000,
+            startingSalary: 120000, annualRaisePct: 3, promotionCadence: 5, promotionRaisePct: 10,
+            jobChangeCadence: 5, jobChangeRaisePct: 12, signingBonus: 0, bonusTargetPct: 10, equityVestAnnual: 0,
+            layoffProbability: 2, spouse2Income: 100000
+        },
+        p50: {
+            grossIncome: 600000, savingsRate: 15,
+            monthlyRent: 28000, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 5000, renovationBudget: 30000, utilitiesAnnual: 12000,
+            k12Path: 'mixed', k12Annual: 80000, collegePath: 'regional', collegePerChild: 200000,
+            childcareType: 'nanny', childcareAnnual: 60000, afterschoolAnnual: 20000,
+            foodTier: 'moderate', groceriesAnnual: 50000, diningOutMonthly: 6, diningOutCost: 300,
+            healthcareType: 'employer', healthPremiums: 15000, healthOop: 8000,
+            transportMode: 'public', transportAnnual: 12000, numVehicles: 0,
+            clothingTier: 'standard', clothingAnnual: 12000,
+            activitiesAnnual: 25000, campsAnnual: 15000, vacationsAnnual: 30000, electronicsAnnual: 8000, giftsAnnual: 15000, miscAnnual: 8000,
+            startingSalary: 280000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 4, jobChangeRaisePct: 18, signingBonus: 50000, bonusTargetPct: 20, equityVestAnnual: 30000,
+            layoffProbability: 2, spouse2Income: 280000
+        },
+        p60: {
+            grossIncome: 1000000, savingsRate: 18,
+            monthlyRent: 45000, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 10000, renovationBudget: 60000, utilitiesAnnual: 18000,
+            k12Path: 'private', k12Annual: 180000, collegePath: 'uk', collegePerChild: 400000,
+            childcareType: 'nanny', childcareAnnual: 80000, afterschoolAnnual: 30000,
+            foodTier: 'liberal', groceriesAnnual: 70000, diningOutMonthly: 8, diningOutCost: 450,
+            healthcareType: 'employer', healthPremiums: 25000, healthOop: 12000,
+            transportMode: 'car', transportAnnual: 80000, numVehicles: 1,
+            clothingTier: 'quality', clothingAnnual: 25000,
+            activitiesAnnual: 40000, campsAnnual: 25000, vacationsAnnual: 50000, electronicsAnnual: 15000, giftsAnnual: 25000, miscAnnual: 12000,
+            startingSalary: 450000, annualRaisePct: 5, promotionCadence: 3, promotionRaisePct: 18,
+            jobChangeCadence: 4, jobChangeRaisePct: 22, signingBonus: 100000, bonusTargetPct: 30, equityVestAnnual: 80000,
+            layoffProbability: 2, spouse2Income: 450000
+        },
+        p80: {
+            grossIncome: 2000000, savingsRate: 22,
+            monthlyRent: 80000, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 20000, renovationBudget: 100000, utilitiesAnnual: 30000,
+            k12Path: 'private', k12Annual: 300000, collegePath: 'us_public', collegePerChild: 500000,
+            childcareType: 'premium', childcareAnnual: 140000, afterschoolAnnual: 50000,
+            foodTier: 'organic', groceriesAnnual: 100000, diningOutMonthly: 12, diningOutCost: 600,
+            healthcareType: 'premium', healthPremiums: 50000, healthOop: 20000,
+            transportMode: 'car', transportAnnual: 150000, numVehicles: 1,
+            clothingTier: 'designer', clothingAnnual: 50000,
+            activitiesAnnual: 80000, campsAnnual: 50000, vacationsAnnual: 100000, electronicsAnnual: 25000, giftsAnnual: 50000, miscAnnual: 25000,
+            startingSalary: 700000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 22,
+            jobChangeCadence: 3, jobChangeRaisePct: 28, signingBonus: 250000, bonusTargetPct: 50, equityVestAnnual: 250000,
+            layoffProbability: 1, spouse2Income: 700000
+        },
+        p95: {
+            grossIncome: 5000000, savingsRate: 28,
+            monthlyRent: 150000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 50000, renovationBudget: 200000, utilitiesAnnual: 50000,
+            k12Path: 'elite', k12Annual: 500000, collegePath: 'us_private', collegePerChild: 700000,
+            childcareType: 'premium', childcareAnnual: 250000, afterschoolAnnual: 80000,
+            foodTier: 'organic', groceriesAnnual: 150000, diningOutMonthly: 16, diningOutCost: 1000,
+            healthcareType: 'concierge', healthPremiums: 100000, healthOop: 30000,
+            transportMode: 'chauffeur', transportAnnual: 250000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 100000,
+            activitiesAnnual: 150000, campsAnnual: 100000, vacationsAnnual: 200000, electronicsAnnual: 50000, giftsAnnual: 100000, miscAnnual: 50000,
+            startingSalary: 1200000, annualRaisePct: 7, promotionCadence: 2, promotionRaisePct: 28,
+            jobChangeCadence: 3, jobChangeRaisePct: 35, signingBonus: 500000, bonusTargetPct: 80, equityVestAnnual: 1000000,
+            layoffProbability: 1, spouse2Income: 1200000
+        },
+        elite: {
+            grossIncome: 15000000, savingsRate: 35,
+            monthlyRent: 300000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 100000, renovationBudget: 500000, utilitiesAnnual: 80000,
+            k12Path: 'elite', k12Annual: 700000, collegePath: 'us_private', collegePerChild: 1000000,
+            childcareType: 'premium', childcareAnnual: 400000, afterschoolAnnual: 120000,
+            foodTier: 'organic', groceriesAnnual: 250000, diningOutMonthly: 20, diningOutCost: 1500,
+            healthcareType: 'concierge', healthPremiums: 200000, healthOop: 50000,
+            transportMode: 'chauffeur', transportAnnual: 400000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 200000,
+            activitiesAnnual: 300000, campsAnnual: 200000, vacationsAnnual: 500000, electronicsAnnual: 100000, giftsAnnual: 200000, miscAnnual: 100000,
+            hasPrivateChef: true, privateChefAnnual: 500000,
+            startingSalary: 2000000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 2000000, bonusTargetPct: 100, equityVestAnnual: 3000000,
+            layoffProbability: 1, spouse2Income: 2000000
+        }
+    },
+    // Sydney
+    sydney: {
+        p20: {
+            grossIncome: 70000, savingsRate: 5,
+            monthlyRent: 1800, housingTier: 'minimal', ownership: 'rent',
+            maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1800,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 40000,
+            childcareType: 'none', childcareAnnual: 5000, afterschoolAnnual: 1200,
+            foodTier: 'wholesale', groceriesAnnual: 8000, diningOutMonthly: 2, diningOutCost: 50,
+            healthcareType: 'medicaid', healthPremiums: 1500, healthOop: 600,
+            transportMode: 'public', transportAnnual: 2200, numVehicles: 0,
+            clothingTier: 'thrift', clothingAnnual: 700,
+            activitiesAnnual: 1000, campsAnnual: 400, vacationsAnnual: 1500, electronicsAnnual: 400, giftsAnnual: 700, miscAnnual: 300,
+            startingSalary: 45000, annualRaisePct: 2.5, promotionCadence: 5, promotionRaisePct: 8,
+            jobChangeCadence: 6, jobChangeRaisePct: 10, signingBonus: 0, bonusTargetPct: 5, equityVestAnnual: 0,
+            layoffProbability: 3, spouse2Income: 35000
+        },
+        p50: {
+            grossIncome: 180000, savingsRate: 12,
+            monthlyRent: 3800, housingTier: 'modest', ownership: 'rent',
+            maintenanceAnnual: 1200, renovationBudget: 12000, utilitiesAnnual: 2600,
+            k12Path: 'public', k12Annual: 0, collegePath: 'local', collegePerChild: 60000,
+            childcareType: 'daycare', childcareAnnual: 22000, afterschoolAnnual: 5000,
+            foodTier: 'moderate', groceriesAnnual: 14000, diningOutMonthly: 5, diningOutCost: 100,
+            healthcareType: 'employer', healthPremiums: 4000, healthOop: 1500,
+            transportMode: 'car', transportAnnual: 8000, numVehicles: 1,
+            clothingTier: 'standard', clothingAnnual: 2500,
+            activitiesAnnual: 5000, campsAnnual: 4500, vacationsAnnual: 7000, electronicsAnnual: 1500, giftsAnnual: 2500, miscAnnual: 1200,
+            startingSalary: 70000, annualRaisePct: 3.5, promotionCadence: 3, promotionRaisePct: 12,
+            jobChangeCadence: 4, jobChangeRaisePct: 15, signingBonus: 10000, bonusTargetPct: 12, equityVestAnnual: 5000,
+            layoffProbability: 2, spouse2Income: 75000
+        },
+        p60: {
+            grossIncome: 280000, savingsRate: 15,
+            monthlyRent: 5500, housingTier: 'standard', ownership: 'rent',
+            maintenanceAnnual: 2500, renovationBudget: 25000, utilitiesAnnual: 3500,
+            k12Path: 'mixed', k12Annual: 20000, collegePath: 'regional', collegePerChild: 100000,
+            childcareType: 'daycare', childcareAnnual: 32000, afterschoolAnnual: 7000,
+            foodTier: 'liberal', groceriesAnnual: 20000, diningOutMonthly: 7, diningOutCost: 140,
+            healthcareType: 'employer', healthPremiums: 6000, healthOop: 2500,
+            transportMode: 'car', transportAnnual: 12000, numVehicles: 2,
+            clothingTier: 'quality', clothingAnnual: 4000,
+            activitiesAnnual: 9000, campsAnnual: 7000, vacationsAnnual: 12000, electronicsAnnual: 3000, giftsAnnual: 5000, miscAnnual: 2200,
+            startingSalary: 95000, annualRaisePct: 4, promotionCadence: 3, promotionRaisePct: 15,
+            jobChangeCadence: 4, jobChangeRaisePct: 18, signingBonus: 20000, bonusTargetPct: 18, equityVestAnnual: 20000,
+            layoffProbability: 2, spouse2Income: 115000
+        },
+        p80: {
+            grossIncome: 450000, savingsRate: 20,
+            monthlyRent: 8500, housingTier: 'comfort', ownership: 'rent',
+            maintenanceAnnual: 6000, renovationBudget: 50000, utilitiesAnnual: 5000,
+            k12Path: 'private', k12Annual: 70000, collegePath: 'us_public', collegePerChild: 250000,
+            childcareType: 'nanny', childcareAnnual: 70000, afterschoolAnnual: 10000,
+            foodTier: 'organic', groceriesAnnual: 28000, diningOutMonthly: 10, diningOutCost: 200,
+            healthcareType: 'premium', healthPremiums: 12000, healthOop: 4000,
+            transportMode: 'car', transportAnnual: 20000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 8000,
+            activitiesAnnual: 18000, campsAnnual: 14000, vacationsAnnual: 25000, electronicsAnnual: 5500, giftsAnnual: 9000, miscAnnual: 4500,
+            startingSalary: 130000, annualRaisePct: 5, promotionCadence: 2, promotionRaisePct: 20,
+            jobChangeCadence: 3, jobChangeRaisePct: 25, signingBonus: 50000, bonusTargetPct: 30, equityVestAnnual: 70000,
+            layoffProbability: 1, spouse2Income: 160000
+        },
+        p95: {
+            grossIncome: 900000, savingsRate: 25,
+            monthlyRent: 15000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 15000, renovationBudget: 100000, utilitiesAnnual: 8000,
+            k12Path: 'elite', k12Annual: 110000, collegePath: 'us_private', collegePerChild: 400000,
+            childcareType: 'premium', childcareAnnual: 120000, afterschoolAnnual: 15000,
+            foodTier: 'organic', groceriesAnnual: 40000, diningOutMonthly: 14, diningOutCost: 300,
+            healthcareType: 'concierge', healthPremiums: 25000, healthOop: 8000,
+            transportMode: 'car', transportAnnual: 35000, numVehicles: 2,
+            clothingTier: 'designer', clothingAnnual: 20000,
+            activitiesAnnual: 35000, campsAnnual: 28000, vacationsAnnual: 50000, electronicsAnnual: 10000, giftsAnnual: 18000, miscAnnual: 9000,
+            startingSalary: 200000, annualRaisePct: 6, promotionCadence: 2, promotionRaisePct: 28,
+            jobChangeCadence: 3, jobChangeRaisePct: 32, signingBonus: 120000, bonusTargetPct: 55, equityVestAnnual: 250000,
+            layoffProbability: 1, spouse2Income: 280000
+        },
+        elite: {
+            grossIncome: 3000000, savingsRate: 32,
+            monthlyRent: 28000, housingTier: 'luxury', ownership: 'rent',
+            maintenanceAnnual: 35000, renovationBudget: 180000, utilitiesAnnual: 12000,
+            k12Path: 'elite', k12Annual: 150000, collegePath: 'us_private', collegePerChild: 500000,
+            childcareType: 'premium', childcareAnnual: 180000, afterschoolAnnual: 22000,
+            foodTier: 'organic', groceriesAnnual: 55000, diningOutMonthly: 18, diningOutCost: 450,
+            healthcareType: 'concierge', healthPremiums: 45000, healthOop: 12000,
+            transportMode: 'chauffeur', transportAnnual: 90000, numVehicles: 3,
+            clothingTier: 'designer', clothingAnnual: 45000,
+            activitiesAnnual: 70000, campsAnnual: 55000, vacationsAnnual: 120000, electronicsAnnual: 22000, giftsAnnual: 38000, miscAnnual: 18000,
+            hasPrivateChef: true, privateChefAnnual: 130000,
+            startingSalary: 350000, annualRaisePct: 8, promotionCadence: 2, promotionRaisePct: 35,
+            jobChangeCadence: 4, jobChangeRaisePct: 40, signingBonus: 400000, bonusTargetPct: 100, equityVestAnnual: 700000,
+            layoffProbability: 1, spouse2Income: 450000
+        }
     }
 };
 
@@ -3404,27 +3954,48 @@ function toggleCollapsibleCard(element) {
 }
 
 function setupCollapsibleCards() {
+    // RADICAL NEW APPROACH: Simple display toggle with explicit icons
     const cards = document.querySelectorAll('.kc-card.collapsible');
     console.log('Setting up collapsible cards, found:', cards.length, 'cards');
 
-    cards.forEach(card => {
+    cards.forEach((card, index) => {
         const header = card.querySelector('.kc-card-header');
-        if (header) {
-            // Remove any existing listeners by cloning
-            const newHeader = header.cloneNode(true);
-            header.parentNode.replaceChild(newHeader, header);
+        const body = card.querySelector('.kc-card-body');
 
-            // Add click handler directly
-            newHeader.onclick = function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                card.classList.toggle('collapsed');
-                console.log('Card toggled via onclick');
-            };
-
-            // Make it visually clear it's clickable
-            newHeader.style.cursor = 'pointer';
+        if (!header || !body) {
+            console.warn('Card missing header or body:', index);
+            return;
         }
+
+        // Ensure body is VISIBLE by default (remove any hidden class)
+        body.classList.remove('hidden');
+
+        // Add collapse icon if not present
+        let icon = header.querySelector('.collapse-icon');
+        if (!icon) {
+            icon = document.createElement('span');
+            icon.className = 'collapse-icon';
+            icon.textContent = '▼';
+            header.appendChild(icon);
+        }
+        // Ensure icon shows expanded state
+        icon.classList.remove('rotated');
+
+        // Direct onclick handler - super simple
+        header.onclick = function() {
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                // Show
+                body.classList.remove('hidden');
+                icon.classList.remove('rotated');
+            } else {
+                // Hide
+                body.classList.add('hidden');
+                icon.classList.add('rotated');
+            }
+        };
+
+        console.log('Card', index, 'setup complete, body visible:', !body.classList.contains('hidden'));
     });
 }
 
@@ -3681,6 +4252,14 @@ function setupInputListeners() {
                 }
             }
 
+            // Handle spouse2TakesBreak toggle - show/hide break options
+            if (id === 'spouse2TakesBreak') {
+                const breakOptions = document.getElementById('spouse2BreakOptions');
+                if (breakOptions) {
+                    breakOptions.style.display = state.spouse2TakesBreak ? 'block' : 'none';
+                }
+            }
+
             recalculate();
         });
     });
@@ -3890,6 +4469,54 @@ function updateCollegeCost() {
             private: 320000,       // Private universities
             ivy: 380000            // Ivy League
         },
+        sf: {
+            none: 0,
+            community: 30000,      // CA community colleges
+            instate: 90000,        // UC system (Berkeley, UCLA)
+            outstate: 180000,      // Out-of-state public
+            private: 320000,       // Stanford, USC
+            ivy: 380000            // Ivy League (East Coast)
+        },
+        la: {
+            none: 0,
+            community: 30000,      // CA community colleges
+            instate: 90000,        // UC system
+            outstate: 180000,      // Out-of-state public
+            private: 320000,       // USC, Pepperdine
+            ivy: 380000            // Ivy League
+        },
+        london: {
+            none: 0,
+            uk_public: 45000,      // UK universities (3-year, £9,250/yr)
+            uk_russell: 60000,     // Russell Group (Oxford, Cambridge, LSE)
+            europe: 25000,         // EU universities (lower fees)
+            us_public: 280000,     // US public universities
+            us_private: 380000     // US Ivy/Private
+        },
+        toronto: {
+            none: 0,
+            local: 50000,          // Ontario universities (domestic)
+            canada_other: 70000,   // Other Canadian provinces
+            us_public: 200000,     // US public universities
+            us_private: 350000,    // US private universities
+            ivy: 380000            // US Ivy League
+        },
+        hk: {
+            none: 0,
+            local: 80000,          // HKU, CUHK, HKUST (subsidized)
+            regional: 120000,      // Top Asian universities
+            uk: 250000,            // UK universities
+            us_public: 300000,     // US public universities
+            us_private: 400000     // US Ivy/Private
+        },
+        sydney: {
+            none: 0,
+            local: 60000,          // Go8 universities (Group of Eight)
+            australia_other: 50000,// Other Australian universities
+            uk: 200000,            // UK universities
+            us_public: 280000,     // US public universities
+            us_private: 380000     // US Ivy/Private
+        },
         sg: {
             none: 0,
             local: 50000,          // NUS, NTU, SMU (subsidized for citizens)
@@ -3920,6 +4547,54 @@ function updateCollegeToggleOptions() {
             { value: 'outstate', label: 'Out-of-State' },
             { value: 'private', label: 'Private' },
             { value: 'ivy', label: 'Ivy League' }
+        ],
+        sf: [
+            { value: 'none', label: 'No College' },
+            { value: 'community', label: 'Community' },
+            { value: 'instate', label: 'UC System' },
+            { value: 'outstate', label: 'Out-of-State' },
+            { value: 'private', label: 'Stanford/USC' },
+            { value: 'ivy', label: 'Ivy League' }
+        ],
+        la: [
+            { value: 'none', label: 'No College' },
+            { value: 'community', label: 'Community' },
+            { value: 'instate', label: 'UC/CSU' },
+            { value: 'outstate', label: 'Out-of-State' },
+            { value: 'private', label: 'USC/Private' },
+            { value: 'ivy', label: 'Ivy League' }
+        ],
+        london: [
+            { value: 'none', label: 'No College' },
+            { value: 'uk_public', label: 'UK Public' },
+            { value: 'uk_russell', label: 'Russell Group' },
+            { value: 'europe', label: 'Europe' },
+            { value: 'us_public', label: 'US Public' },
+            { value: 'us_private', label: 'US Ivy/Private' }
+        ],
+        toronto: [
+            { value: 'none', label: 'No College' },
+            { value: 'local', label: 'Ontario (UofT)' },
+            { value: 'canada_other', label: 'Other Canada' },
+            { value: 'us_public', label: 'US Public' },
+            { value: 'us_private', label: 'US Private' },
+            { value: 'ivy', label: 'US Ivy League' }
+        ],
+        hk: [
+            { value: 'none', label: 'No College' },
+            { value: 'local', label: 'Local (HKU)' },
+            { value: 'regional', label: 'Regional Top' },
+            { value: 'uk', label: 'UK University' },
+            { value: 'us_public', label: 'US Public' },
+            { value: 'us_private', label: 'US Ivy/Private' }
+        ],
+        sydney: [
+            { value: 'none', label: 'No College' },
+            { value: 'local', label: 'Go8 (USyd/UNSW)' },
+            { value: 'australia_other', label: 'Other Aus' },
+            { value: 'uk', label: 'UK University' },
+            { value: 'us_public', label: 'US Public' },
+            { value: 'us_private', label: 'US Ivy/Private' }
         ],
         sg: [
             { value: 'none', label: 'No College' },
@@ -3952,6 +4627,12 @@ function updateCollegeToggleOptions() {
     // Update hint text
     const hints = {
         nyc: 'Community: $25-50k. In-state: $80-120k. Out-of-state: $150-200k. Private: $280-350k. Ivy: $350-400k.',
+        sf: 'Community: $25-35k. UC System: $80-100k. Out-of-state: $150-200k. Stanford/USC: $280-350k. Ivy: $350-400k.',
+        la: 'Community: $25-35k. UC/CSU: $80-100k. Out-of-state: $150-200k. USC: $280-350k. Ivy: $350-400k.',
+        london: 'UK Public: £30-50k. Russell Group: £50-70k. Europe: £15-30k. US Public: $250-300k. US Ivy: $350-400k.',
+        toronto: 'Ontario: C$40-60k. Other Canada: C$50-80k. US Public: $180-220k. US Private: $300-380k.',
+        hk: 'Local: HK$60-100k. Regional: $100-140k. UK: $220-280k. US Public: $280-320k. US Ivy: $380-420k.',
+        sydney: 'Go8: A$50-70k. Other Aus: A$40-60k. UK: $180-220k. US Public: $250-300k. US Ivy: $350-400k.',
         sg: 'Local (NUS/NTU): $40-60k. Regional (HKU): $100-140k. UK: $180-220k. US Public: $250-300k. US Ivy/Private: $350-400k.'
     };
     const hintEl = document.getElementById('collegeHint');
@@ -3963,10 +4644,17 @@ function updateCollegeToggleOptions() {
 function updateChildcareCost() {
     const costs = {
         nyc: { none: 0, parttime: 15000, daycare: 32000, nanny: 85000, premium: 140000 },
+        sf: { none: 0, parttime: 16000, daycare: 30000, nanny: 80000, premium: 130000 },
+        la: { none: 0, parttime: 14000, daycare: 26000, nanny: 65000, premium: 110000 },
+        london: { none: 0, parttime: 12000, daycare: 22000, nanny: 55000, premium: 90000 },
+        toronto: { none: 0, parttime: 10000, daycare: 18000, nanny: 45000, premium: 75000 },
+        hk: { none: 0, parttime: 10000, daycare: 20000, nanny: 35000, premium: 65000 },
+        sydney: { none: 0, parttime: 12000, daycare: 22000, nanny: 55000, premium: 85000 },
         sg: { none: 0, parttime: 8000, daycare: 16000, nanny: 22000, premium: 45000 }
     };
 
-    const baseCost = costs[state.location][state.childcareType] || 0;
+    const locationCosts = costs[state.location] || costs.nyc;
+    const baseCost = locationCosts[state.childcareType] || 0;
     // Scale roughly with number of young kids
     state.childcareAnnual = Math.round(baseCost * Math.min(state.numKids, 3) / 2);
     document.getElementById('childcareAnnual').value = state.childcareAnnual;
@@ -3979,10 +4667,12 @@ function updateChildcareToggleOptions() {
     const childcareToggle = document.getElementById('childcareToggle');
     if (!childcareToggle) return;
 
-    // In NYC, nanny is a premium option (p80+ tier)
-    // In Singapore, domestic helpers are culturally common at all income levels
-    const nycHighTiers = ['p80', 'p95', 'elite'];
-    const showNanny = state.location === 'sg' || nycHighTiers.includes(state.tier);
+    // Nanny availability varies by location and tier
+    // In Singapore/HK, domestic helpers are culturally common at all income levels
+    // In US/UK/Canada/Australia, nanny is typically p80+ tier
+    const highTiers = ['p80', 'p95', 'elite'];
+    const helperCulture = ['sg', 'hk']; // Locations where helpers are common
+    const showNanny = helperCulture.includes(state.location) || highTiers.includes(state.tier);
 
     const options = [
         { value: 'none', label: 'None/Family' },
@@ -3991,7 +4681,13 @@ function updateChildcareToggleOptions() {
     ];
 
     if (showNanny) {
-        options.push({ value: 'nanny', label: state.location === 'sg' ? 'Helper' : 'Nanny' });
+        const nannyLabels = {
+            sg: 'Helper',
+            hk: 'Helper',
+            london: 'Nanny/Au Pair',
+            default: 'Nanny'
+        };
+        options.push({ value: 'nanny', label: nannyLabels[state.location] || nannyLabels.default });
     }
 
     options.push({ value: 'premium', label: 'Premium' });
@@ -4022,6 +4718,12 @@ function updateChildcareToggleOptions() {
     // Update hint text
     const hints = {
         nyc: 'Daycare NYC: $25k-$45k. Nanny NYC: $70k-$120k (incl taxes).',
+        sf: 'Daycare SF: $25k-$40k. Nanny: $65k-$100k. Premium: $100k-$150k.',
+        la: 'Daycare LA: $20k-$35k. Nanny: $50k-$80k. Premium: $90k-$130k.',
+        london: 'Nursery: £15k-£25k. Nanny/Au Pair: £35k-£60k. Premium: £70k-£100k.',
+        toronto: 'Daycare: C$15k-$25k. Nanny: C$40k-$60k. Premium: C$60k-$90k.',
+        hk: 'Daycare: HK$15k-$25k. Helper: HK$30k-$45k. Premium: HK$50k-$80k.',
+        sydney: 'Daycare: A$18k-$28k. Nanny: A$50k-$70k. Premium: A$70k-$100k.',
         sg: 'Daycare: $12k-$20k. Helper: $18k-$28k (incl levy). Premium: $35k-$55k.'
     };
     const hintEl = document.getElementById('childcareHint');
@@ -4663,6 +5365,122 @@ function calculateStateCityTax(grossIncome, location) {
             }
         }
         // No city income tax in SF
+    } else if (location === 'la') {
+        // California state tax (same as SF)
+        const caBrackets = [
+            { min: 0, max: 10412, rate: 0.01 },
+            { min: 10412, max: 24684, rate: 0.02 },
+            { min: 24684, max: 38959, rate: 0.04 },
+            { min: 38959, max: 54081, rate: 0.06 },
+            { min: 54081, max: 68350, rate: 0.08 },
+            { min: 68350, max: 349137, rate: 0.093 },
+            { min: 349137, max: 418961, rate: 0.103 },
+            { min: 418961, max: 698271, rate: 0.113 },
+            { min: 698271, max: Infinity, rate: 0.123 }
+        ];
+
+        for (const bracket of caBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                stateTax += taxableInBracket * bracket.rate;
+            }
+        }
+        // No city income tax in LA
+    } else if (location === 'london') {
+        // UK Income Tax (2024/25 rates) - England/Wales
+        const ukBrackets = [
+            { min: 0, max: 12570, rate: 0 },           // Personal allowance
+            { min: 12570, max: 50270, rate: 0.20 },    // Basic rate
+            { min: 50270, max: 125140, rate: 0.40 },   // Higher rate
+            { min: 125140, max: Infinity, rate: 0.45 } // Additional rate
+        ];
+
+        for (const bracket of ukBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                stateTax += taxableInBracket * bracket.rate;
+            }
+        }
+
+        // UK National Insurance (employee contributions, 2024/25)
+        // Class 1: 12% on £12,570-£50,270, 2% above that
+        if (grossIncome > 12570) {
+            const niLower = Math.min(grossIncome, 50270) - 12570;
+            const niUpper = Math.max(0, grossIncome - 50270);
+            cityTax = niLower * 0.12 + niUpper * 0.02;
+        }
+    } else if (location === 'toronto') {
+        // Ontario Provincial Tax (2024)
+        const ontBrackets = [
+            { min: 0, max: 51446, rate: 0.0505 },
+            { min: 51446, max: 102894, rate: 0.0915 },
+            { min: 102894, max: 150000, rate: 0.1116 },
+            { min: 150000, max: 220000, rate: 0.1216 },
+            { min: 220000, max: Infinity, rate: 0.1316 }
+        ];
+
+        for (const bracket of ontBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                stateTax += taxableInBracket * bracket.rate;
+            }
+        }
+
+        // Canadian Federal Tax (2024)
+        const fedBrackets = [
+            { min: 0, max: 55867, rate: 0.15 },
+            { min: 55867, max: 111733, rate: 0.205 },
+            { min: 111733, max: 173205, rate: 0.26 },
+            { min: 173205, max: 246752, rate: 0.29 },
+            { min: 246752, max: Infinity, rate: 0.33 }
+        ];
+
+        for (const bracket of fedBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                cityTax += taxableInBracket * bracket.rate;
+            }
+        }
+    } else if (location === 'hk') {
+        // Hong Kong Salaries Tax (progressive, 2024/25)
+        const hkBrackets = [
+            { min: 0, max: 50000, rate: 0.02 },
+            { min: 50000, max: 100000, rate: 0.06 },
+            { min: 100000, max: 150000, rate: 0.10 },
+            { min: 150000, max: 200000, rate: 0.14 },
+            { min: 200000, max: Infinity, rate: 0.17 }
+        ];
+
+        // Standard rate is 15% - use whichever is lower
+        let progressiveTax = 0;
+        for (const bracket of hkBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                progressiveTax += taxableInBracket * bracket.rate;
+            }
+        }
+        const standardTax = grossIncome * 0.15;
+        stateTax = Math.min(progressiveTax, standardTax);
+        // No city tax in HK
+    } else if (location === 'sydney') {
+        // Australian Federal Tax (2024/25, resident rates)
+        const ausBrackets = [
+            { min: 0, max: 18200, rate: 0 },          // Tax-free threshold
+            { min: 18200, max: 45000, rate: 0.16 },   // 2024 Stage 3 cuts
+            { min: 45000, max: 135000, rate: 0.30 },
+            { min: 135000, max: 190000, rate: 0.37 },
+            { min: 190000, max: Infinity, rate: 0.45 }
+        ];
+
+        for (const bracket of ausBrackets) {
+            if (grossIncome > bracket.min) {
+                const taxableInBracket = Math.min(grossIncome, bracket.max) - bracket.min;
+                stateTax += taxableInBracket * bracket.rate;
+            }
+        }
+
+        // Medicare Levy (2%)
+        cityTax = grossIncome * 0.02;
     } else if (location === 'chicago') {
         // Illinois flat tax
         stateTax = grossIncome * 0.0495;
@@ -5042,13 +5860,18 @@ function recalculate() {
         let federalTax = 0;
         let stateCityTax = { stateTax: 0, cityTax: 0, totalLocalTax: 0 };
 
-        if (state.location !== 'sg' && state.location !== 'singapore') {
-            // US taxes
+        // US locations need federal tax
+        const usLocations = ['nyc', 'sf', 'la', 'chicago', 'austin'];
+        const isUSLocation = usLocations.includes(state.location);
+
+        if (isUSLocation) {
+            // US taxes (federal + state/city)
             const fedTaxData = calculateFederalTax(annualIncome, state.incomeType === 'dual' ? 'married' : 'single');
             federalTax = fedTaxData.totalFederal;
             stateCityTax = calculateStateCityTax(annualIncome, state.location);
         } else {
-            // Singapore taxes (no federal, just use state function which handles SG)
+            // Non-US: taxes handled entirely in calculateStateCityTax
+            // (UK has income tax + NI, Canada has federal + provincial, etc.)
             stateCityTax = calculateStateCityTax(annualIncome, state.location);
         }
 
@@ -5935,92 +6758,6 @@ function updateCharts(data, categoryTotals, savingsData, incomeData = [], alloca
             }
         }
     });
-
-    // Income Progression Chart (if career progression is enabled)
-    const incomeProgressionEl = document.getElementById('incomeProgressionChart');
-    if (incomeProgressionEl && incomeData.length > 0) {
-        const incomeProgressionCtx = incomeProgressionEl.getContext('2d');
-        if (incomeProgressionChart) incomeProgressionChart.destroy();
-
-        incomeProgressionChart = new Chart(incomeProgressionCtx, {
-            type: 'line',
-            data: {
-                labels: incomeData.map(d => `${d.year} (Age ${d.age})`),
-                datasets: [
-                    {
-                        label: 'Gross Income',
-                        data: incomeData.map(d => d.grossIncome),
-                        borderColor: '#22c55e',
-                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        borderWidth: 3,
-                        pointRadius: 2
-                    },
-                    {
-                        label: 'Primary Earner',
-                        data: incomeData.map(d => d.primaryIncome),
-                        borderColor: '#3b82f6',
-                        borderDash: [5, 5],
-                        fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        pointRadius: 0
-                    },
-                    {
-                        label: 'Spouse 2',
-                        data: incomeData.map(d => d.spouse2Income),
-                        borderColor: '#a855f7',
-                        borderDash: [3, 3],
-                        fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        pointRadius: 0
-                    },
-                    {
-                        label: 'After-Tax',
-                        data: incomeData.map(d => d.afterTaxIncome),
-                        borderColor: '#f97316',
-                        fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        pointRadius: 0
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { position: 'bottom', labels: { color: '#94a3b8', usePointStyle: true, padding: 12, font: { size: 10 } } },
-                    tooltip: {
-                        backgroundColor: '#1e293b', titleColor: '#f1f5f9', bodyColor: '#cbd5e1',
-                        borderColor: '#475569', borderWidth: 1,
-                        callbacks: {
-                            label: ctx => ctx.dataset.label + ': ' + formatMoney(ctx.raw),
-                            afterBody: function(context) {
-                                const idx = context[0].dataIndex;
-                                const d = incomeData[idx];
-                                const lines = [];
-                                if (d.bonus > 0) lines.push(`Bonus: ${formatMoney(d.bonus)}`);
-                                if (d.equity > 0) lines.push(`Equity: ${formatMoney(d.equity)}`);
-                                lines.push(`Effective Tax: ${d.effectiveTaxRate.toFixed(1)}%`);
-                                if (d.events && d.events.length > 0) {
-                                    lines.push('', 'Events: ' + d.events.join(', '));
-                                }
-                                return lines;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8', maxRotation: 45, maxTicksLimit: 15 } },
-                    y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8', callback: v => formatMoney(v) } }
-                }
-            }
-        });
-    }
 
     // Tax Breakdown Chart
     const taxBreakdownEl = document.getElementById('taxBreakdownChart');
