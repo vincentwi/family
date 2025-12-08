@@ -1004,36 +1004,55 @@
                             <label for="spouse2Works">Second earner (dual income household)</label>
                         </div>
 
-                        <div class="kc-input-row">
-                            <label>Spouse 2 income</label>
-                            <span style="color: #64748b;">$</span>
-                            <input type="number" id="spouse2Income" value="100000" min="0" step="10000">
-                        </div>
+                        <div id="spouse2Options">
+                            <div class="kc-input-row">
+                                <label>Spouse/Partner 2 current income</label>
+                                <span style="color: #64748b;">$</span>
+                                <input type="number" id="spouse2Income" value="100000" min="0" step="10000">
+                            </div>
+                            <p class="kc-helper-text">Current annual income of second earner</p>
 
-                        <div class="kc-input-row">
-                            <label>Spouse 2 income growth</label>
-                            <input type="number" id="spouse2GrowthPct" value="3" min="0" max="15" step="0.5">
-                            <span class="kc-input-unit">%</span>
-                        </div>
+                            <div class="kc-input-row">
+                                <label>Annual income growth rate</label>
+                                <input type="number" id="spouse2GrowthPct" value="3" min="0" max="15" step="0.5">
+                                <span class="kc-input-unit">%</span>
+                            </div>
+                            <p class="kc-helper-text">Expected annual raises (2-4% typical, 5-8% fast-track)</p>
 
-                        <div class="kc-mute-toggle">
-                            <input type="checkbox" id="spouse2TakesBreak">
-                            <label for="spouse2TakesBreak">Spouse 2 takes career break for childcare</label>
-                        </div>
+                            <div class="kc-input-row">
+                                <label>Starting salary (age 25)</label>
+                                <span style="color: #64748b;">$</span>
+                                <input type="number" id="spouse2StartingSalary" value="65000" min="0" step="5000">
+                            </div>
 
-                        <div class="kc-input-row">
-                            <label>Career break duration</label>
-                            <input type="number" id="careerBreakYears" value="3" min="0" max="10" step="1">
-                            <span class="kc-input-unit">years</span>
+                            <div class="kc-mute-toggle" style="margin-top: 0.75rem;">
+                                <input type="checkbox" id="spouse2TakesBreak">
+                                <label for="spouse2TakesBreak">Takes career break for childcare</label>
+                            </div>
+
+                            <div id="spouse2BreakOptions" style="margin-left: 1rem;">
+                                <div class="kc-input-row">
+                                    <label>Career break duration</label>
+                                    <input type="number" id="careerBreakYears" value="3" min="0" max="10" step="1">
+                                    <span class="kc-input-unit">years</span>
+                                </div>
+                                <p class="kc-helper-text">Common: 1-5 years during early childhood. Income returns at ~85% of previous level.</p>
+
+                                <div class="kc-input-row">
+                                    <label>Maternity/Paternity leave (paid)</label>
+                                    <input type="number" id="paidParentalLeaveWeeks" value="12" min="0" max="52" step="2">
+                                    <span class="kc-input-unit">weeks</span>
+                                </div>
+                                <p class="kc-helper-text">US avg: 8-12 weeks. Tech companies: 16-26 weeks. Singapore: 16 weeks maternity.</p>
+                            </div>
                         </div>
-                        <p class="kc-helper-text">Common: 1-5 years during early childhood phase.</p>
                     </div>
                 </div>
                 </div>
             </div>
 
             <!-- Housing Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Housing</h2>
                 </div>
@@ -1310,7 +1329,7 @@
             </div>
 
             <!-- Food Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Food</h2>
                 </div>
@@ -1391,7 +1410,7 @@
             </div>
 
             <!-- Healthcare Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Healthcare</h2>
                 </div>
@@ -1474,7 +1493,7 @@
             </div>
 
             <!-- Transportation Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Transportation</h2>
                 </div>
@@ -1575,7 +1594,7 @@
             </div>
 
             <!-- Clothing Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Clothing & Basics</h2>
                 </div>
@@ -1642,7 +1661,7 @@
             </div>
 
             <!-- Discretionary Configuration -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Discretionary & Extras</h2>
                 </div>
@@ -1741,7 +1760,7 @@
             </div>
 
             <!-- Personal Expenses (Parents) -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Personal Expenses (Parents)</h2>
                 </div>
@@ -1817,7 +1836,7 @@
             </div>
 
             <!-- Elder Care -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Elder Care (Parents/Grandparents)</h2>
                 </div>
@@ -1979,7 +1998,7 @@
             </div>
 
             <!-- Inflation Assumptions -->
-            <div class="kc-card collapsible collapsed">
+            <div class="kc-card collapsible">
                 <div class="kc-card-header">
                     <h2 style="margin-bottom: 0;">Inflation Assumptions</h2>
                 </div>
@@ -2063,28 +2082,28 @@
                 </div>
             </div>
 
-            <!-- Combined Capital & Wealth Chart -->
-            <div class="kc-chart-container" id="capitalWealthContainer">
-                <div class="kc-chart-title">Capital Deployment vs Net Worth Growth</div>
+            <!-- Income Progression Over Time Chart -->
+            <div class="kc-chart-container" id="incomeProgressionContainer">
+                <div class="kc-chart-title">Income Progression Over Time</div>
                 <div class="kc-chart-wrapper">
-                    <canvas id="capitalWealthChart"></canvas>
+                    <canvas id="incomeProgressionChart"></canvas>
                 </div>
                 <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
                     <div class="kc-stat-card" style="flex: 1; min-width: 120px; padding: 0.6rem;">
-                        <div class="kc-stat-label" style="font-size: 0.65rem;">End Net Worth</div>
-                        <div class="kc-stat-value" id="statEndNetWorth" style="font-size: 1.1rem;">$1.5M</div>
+                        <div class="kc-stat-label" style="font-size: 0.65rem;">Peak Income</div>
+                        <div class="kc-stat-value" id="statPeakIncome" style="font-size: 1.1rem;">$450k</div>
                     </div>
                     <div class="kc-stat-card" style="flex: 1; min-width: 120px; padding: 0.6rem;">
-                        <div class="kc-stat-label" style="font-size: 0.65rem;">Total Savings</div>
-                        <div class="kc-stat-value" id="statTotalContrib" style="font-size: 1.1rem;">$825k</div>
+                        <div class="kc-stat-label" style="font-size: 0.65rem;">Avg Income</div>
+                        <div class="kc-stat-value" id="statAvgIncome" style="font-size: 1.1rem;">$325k</div>
                     </div>
                     <div class="kc-stat-card" style="flex: 1; min-width: 120px; padding: 0.6rem;">
-                        <div class="kc-stat-label" style="font-size: 0.65rem;">Invest Growth</div>
-                        <div class="kc-stat-value" id="statInvestGrowth" style="font-size: 1.1rem;">$675k</div>
+                        <div class="kc-stat-label" style="font-size: 0.65rem;">Total Earned</div>
+                        <div class="kc-stat-value" id="statTotalEarned" style="font-size: 1.1rem;">$8.1M</div>
                     </div>
                     <div class="kc-stat-card" style="flex: 1; min-width: 120px; padding: 0.6rem;">
-                        <div class="kc-stat-label" style="font-size: 0.65rem;">Savings Rate</div>
-                        <div class="kc-stat-value" id="statSavingsImpact" style="font-size: 1.1rem;">15%</div>
+                        <div class="kc-stat-label" style="font-size: 0.65rem;">Income Growth</div>
+                        <div class="kc-stat-value" id="statIncomeGrowthPct" style="font-size: 1.1rem;">+185%</div>
                     </div>
                 </div>
             </div>
@@ -2431,9 +2450,11 @@ const state = {
     severanceWeeks: 12,
     spouse2Works: true,
     spouse2Income: 100000,
+    spouse2StartingSalary: 65000,
     spouse2GrowthPct: 3,
     spouse2TakesBreak: false,
     careerBreakYears: 3,
+    paidParentalLeaveWeeks: 12,
 
     // Housing
     housingEnabled: true,
@@ -2711,7 +2732,7 @@ const tierPresets = {
             grossIncome: 50000, savingsRate: 5,
             monthlyRent: 1600, housingTier: 'minimal', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1800,
-            k12Path: 'public', k12Annual: 4000, collegePath: 'instate', collegePerChild: 50000,
+            k12Path: 'public', k12Annual: 4000, collegePath: 'local', collegePerChild: 50000,
             childcareType: 'none', childcareAnnual: 5000, afterschoolAnnual: 1200,
             foodTier: 'wholesale', groceriesAnnual: 7000, diningOutMonthly: 3, diningOutCost: 35,
             healthcareType: 'medicaid', healthPremiums: 1200, healthOop: 800,
@@ -2728,7 +2749,7 @@ const tierPresets = {
             grossIncome: 95000, savingsRate: 8,
             monthlyRent: 2800, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 2200,
-            k12Path: 'public', k12Annual: 15000, collegePath: 'instate', collegePerChild: 80000,
+            k12Path: 'public', k12Annual: 15000, collegePath: 'local', collegePerChild: 80000,
             childcareType: 'nanny', childcareAnnual: 16000, afterschoolAnnual: 2500,
             foodTier: 'budget', groceriesAnnual: 10000, diningOutMonthly: 5, diningOutCost: 55,
             healthcareType: 'employer', healthPremiums: 3500, healthOop: 1800,
@@ -2745,7 +2766,7 @@ const tierPresets = {
             grossIncome: 160000, savingsRate: 12,
             monthlyRent: 4200, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 1200, renovationBudget: 12000, utilitiesAnnual: 3000,
-            k12Path: 'mixed', k12Annual: 40000, collegePath: 'instate', collegePerChild: 120000,
+            k12Path: 'mixed', k12Annual: 40000, collegePath: 'regional', collegePerChild: 120000,
             childcareType: 'nanny', childcareAnnual: 20000, afterschoolAnnual: 4000,
             foodTier: 'moderate', groceriesAnnual: 13000, diningOutMonthly: 6, diningOutCost: 80,
             healthcareType: 'employer', healthPremiums: 6000, healthOop: 2500,
@@ -2762,7 +2783,7 @@ const tierPresets = {
             grossIncome: 220000, savingsRate: 15,
             monthlyRent: 5800, housingTier: 'standard', ownership: 'rent',
             maintenanceAnnual: 2000, renovationBudget: 20000, utilitiesAnnual: 3600,
-            k12Path: 'mixed', k12Annual: 60000, collegePath: 'outstate', collegePerChild: 200000,
+            k12Path: 'mixed', k12Annual: 60000, collegePath: 'uk', collegePerChild: 200000,
             childcareType: 'nanny', childcareAnnual: 24000, afterschoolAnnual: 5500,
             foodTier: 'moderate', groceriesAnnual: 16000, diningOutMonthly: 8, diningOutCost: 110,
             healthcareType: 'employer', healthPremiums: 8000, healthOop: 3500,
@@ -2779,7 +2800,7 @@ const tierPresets = {
             grossIncome: 400000, savingsRate: 20,
             monthlyRent: 9000, housingTier: 'comfort', ownership: 'rent',
             maintenanceAnnual: 6000, renovationBudget: 40000, utilitiesAnnual: 6000,
-            k12Path: 'private', k12Annual: 120000, collegePath: 'private', collegePerChild: 320000,
+            k12Path: 'private', k12Annual: 120000, collegePath: 'us_public', collegePerChild: 320000,
             childcareType: 'nanny', childcareAnnual: 30000, afterschoolAnnual: 8000,
             foodTier: 'liberal', groceriesAnnual: 22000, diningOutMonthly: 10, diningOutCost: 150,
             healthcareType: 'premium', healthPremiums: 15000, healthOop: 5000,
@@ -2796,7 +2817,7 @@ const tierPresets = {
             grossIncome: 850000, savingsRate: 25,
             monthlyRent: 16000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 15000, renovationBudget: 80000, utilitiesAnnual: 10000,
-            k12Path: 'elite', k12Annual: 180000, collegePath: 'ivy', collegePerChild: 420000,
+            k12Path: 'elite', k12Annual: 180000, collegePath: 'us_private', collegePerChild: 420000,
             childcareType: 'premium', childcareAnnual: 45000, afterschoolAnnual: 12000,
             foodTier: 'organic', groceriesAnnual: 32000, diningOutMonthly: 14, diningOutCost: 250,
             healthcareType: 'premium', healthPremiums: 25000, healthOop: 8000,
@@ -2813,7 +2834,7 @@ const tierPresets = {
             grossIncome: 2800000, savingsRate: 30,
             monthlyRent: 30000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 30000, renovationBudget: 150000, utilitiesAnnual: 15000,
-            k12Path: 'elite', k12Annual: 200000, collegePath: 'ivy', collegePerChild: 500000,
+            k12Path: 'elite', k12Annual: 200000, collegePath: 'us_private', collegePerChild: 500000,
             childcareType: 'premium', childcareAnnual: 65000, afterschoolAnnual: 18000,
             foodTier: 'organic', groceriesAnnual: 45000, diningOutMonthly: 18, diningOutCost: 400,
             healthcareType: 'concierge', healthPremiums: 40000, healthOop: 12000,
@@ -3287,11 +3308,10 @@ function getChildCountInsight(numKids, location) {
 
 // Charts
 let stackedChart = null;
-let capitalWealthChart = null;  // Combined cumulative costs + net worth
+let incomeProgressionChart = null;  // Career income over time (replaces capitalWealthChart)
 let pieChart = null;
 let incomeCompareChart = null;
 let cashFlowChart = null;
-let incomeProgressionChart = null;  // Career income over time
 let taxBreakdownChart = null;       // Tax composition
 let allocationChart = null;         // Investment allocation glide path
 
@@ -3558,6 +3578,44 @@ function setupInputListeners() {
                 updateFoodCost();
             }
 
+            // Sync grossIncome with startingSalary + spouse2Income
+            if (id === 'startingSalary') {
+                // Estimate current salary based on years since 25
+                const yearsInCareer = Math.max(0, state.currentAge - 25);
+                const estimatedCurrentSalary = state.startingSalary * Math.pow(1 + (state.annualRaisePct || 3.5) / 100, yearsInCareer);
+                const spouse2 = state.spouse2Works ? (state.spouse2Income || 0) : 0;
+                state.grossIncome = Math.round(estimatedCurrentSalary + spouse2);
+                document.getElementById('grossIncome').value = state.grossIncome;
+            }
+
+            // When grossIncome changes, back-calculate startingSalary
+            if (id === 'grossIncome') {
+                const spouse2 = state.spouse2Works ? (state.spouse2Income || 0) : 0;
+                const primaryCurrent = state.grossIncome - spouse2;
+                const yearsInCareer = Math.max(0, state.currentAge - 25);
+                const estimatedStarting = primaryCurrent / Math.pow(1 + (state.annualRaisePct || 3.5) / 100, yearsInCareer);
+                state.startingSalary = Math.round(estimatedStarting);
+                document.getElementById('startingSalary').value = state.startingSalary;
+            }
+
+            // When spouse2Income changes, update grossIncome
+            if (id === 'spouse2Income') {
+                const yearsInCareer = Math.max(0, state.currentAge - 25);
+                const estimatedCurrentSalary = state.startingSalary * Math.pow(1 + (state.annualRaisePct || 3.5) / 100, yearsInCareer);
+                const spouse2 = state.spouse2Works ? state.spouse2Income : 0;
+                state.grossIncome = Math.round(estimatedCurrentSalary + spouse2);
+                document.getElementById('grossIncome').value = state.grossIncome;
+            }
+
+            // When currentAge changes, update grossIncome estimate
+            if (id === 'currentAge') {
+                const yearsInCareer = Math.max(0, state.currentAge - 25);
+                const estimatedCurrentSalary = state.startingSalary * Math.pow(1 + (state.annualRaisePct || 3.5) / 100, yearsInCareer);
+                const spouse2 = state.spouse2Works ? (state.spouse2Income || 0) : 0;
+                state.grossIncome = Math.round(estimatedCurrentSalary + spouse2);
+                document.getElementById('grossIncome').value = state.grossIncome;
+            }
+
             recalculate();
         });
     });
@@ -3609,6 +3667,20 @@ function setupInputListeners() {
                 // Cultural settings are already updated in state above
             }
 
+            // Handle spouse2Works toggle - update grossIncome
+            if (id === 'spouse2Works') {
+                const yearsInCareer = Math.max(0, state.currentAge - 25);
+                const estimatedCurrentSalary = state.startingSalary * Math.pow(1 + (state.annualRaisePct || 3.5) / 100, yearsInCareer);
+                const spouse2 = state.spouse2Works ? (state.spouse2Income || 0) : 0;
+                state.grossIncome = Math.round(estimatedCurrentSalary + spouse2);
+                document.getElementById('grossIncome').value = state.grossIncome;
+                // Show/hide spouse2 income options
+                const spouse2Options = document.getElementById('spouse2Options');
+                if (spouse2Options) {
+                    spouse2Options.style.display = state.spouse2Works ? 'block' : 'none';
+                }
+            }
+
             recalculate();
         });
     });
@@ -3634,8 +3706,10 @@ function applyPresets() {
     // Update toggle buttons
     setActiveToggle('housingTierToggle', state.housingTier);
     setActiveToggle('k12Toggle', state.k12Path);
-    setActiveToggle('collegeToggle', state.collegePath);
-    setActiveToggle('childcareToggle', state.childcareType);
+    // Update college toggle options for current location (rebuilds buttons)
+    updateCollegeToggleOptions();
+    // Update childcare toggle options based on location and tier
+    updateChildcareToggleOptions();
     setActiveToggle('foodTierToggle', state.foodTier);
     setActiveToggle('healthcareToggle', state.healthcareType);
     setActiveToggle('transportToggle', state.transportMode);
@@ -3806,16 +3880,84 @@ function updateK12Cost() {
 }
 
 function updateCollegeCost() {
+    // Location-specific college costs (4-year total per child)
     const costs = {
-        none: 0,
-        community: 35000,
-        instate: 100000,
-        outstate: 180000,
-        private: 320000,
-        ivy: 380000
+        nyc: {
+            none: 0,
+            community: 35000,      // NYC community colleges
+            instate: 100000,       // SUNY/CUNY
+            outstate: 180000,      // Out-of-state public
+            private: 320000,       // Private universities
+            ivy: 380000            // Ivy League
+        },
+        sg: {
+            none: 0,
+            local: 50000,          // NUS, NTU, SMU (subsidized for citizens)
+            regional: 120000,      // Top Asian universities (HKU, Tokyo)
+            uk: 200000,            // UK universities (3-year programs)
+            us_public: 280000,     // US public universities (with living)
+            us_private: 380000     // US private/Ivy League
+        }
     };
-    state.collegePerChild = costs[state.collegePath] || 180000;
+
+    const locationCosts = costs[state.location] || costs.nyc;
+    state.collegePerChild = locationCosts[state.collegePath] || 180000;
     document.getElementById('collegePerChild').value = state.collegePerChild;
+
+    // Update the college toggle buttons for the current location
+    updateCollegeToggleOptions();
+}
+
+function updateCollegeToggleOptions() {
+    const collegeToggle = document.getElementById('collegeToggle');
+    if (!collegeToggle) return;
+
+    const options = {
+        nyc: [
+            { value: 'none', label: 'No College' },
+            { value: 'community', label: 'Community' },
+            { value: 'instate', label: 'In-State Public' },
+            { value: 'outstate', label: 'Out-of-State' },
+            { value: 'private', label: 'Private' },
+            { value: 'ivy', label: 'Ivy League' }
+        ],
+        sg: [
+            { value: 'none', label: 'No College' },
+            { value: 'local', label: 'Local (NUS/NTU)' },
+            { value: 'regional', label: 'Regional Top' },
+            { value: 'uk', label: 'UK University' },
+            { value: 'us_public', label: 'US Public' },
+            { value: 'us_private', label: 'US Ivy/Private' }
+        ]
+    };
+
+    const locationOptions = options[state.location] || options.nyc;
+
+    // Rebuild the toggle buttons
+    collegeToggle.innerHTML = locationOptions.map(opt =>
+        `<button class="kc-toggle-btn${state.collegePath === opt.value ? ' active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+    ).join('');
+
+    // Re-attach event listeners
+    collegeToggle.querySelectorAll('.kc-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            collegeToggle.querySelectorAll('.kc-toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.collegePath = btn.dataset.value;
+            updateCollegeCost();
+            recalculate();
+        });
+    });
+
+    // Update hint text
+    const hints = {
+        nyc: 'Community: $25-50k. In-state: $80-120k. Out-of-state: $150-200k. Private: $280-350k. Ivy: $350-400k.',
+        sg: 'Local (NUS/NTU): $40-60k. Regional (HKU): $100-140k. UK: $180-220k. US Public: $250-300k. US Ivy/Private: $350-400k.'
+    };
+    const hintEl = document.getElementById('collegeHint');
+    if (hintEl) {
+        hintEl.textContent = hints[state.location] || hints.nyc;
+    }
 }
 
 function updateChildcareCost() {
@@ -3828,6 +3970,64 @@ function updateChildcareCost() {
     // Scale roughly with number of young kids
     state.childcareAnnual = Math.round(baseCost * Math.min(state.numKids, 3) / 2);
     document.getElementById('childcareAnnual').value = state.childcareAnnual;
+
+    // Update childcare toggle options
+    updateChildcareToggleOptions();
+}
+
+function updateChildcareToggleOptions() {
+    const childcareToggle = document.getElementById('childcareToggle');
+    if (!childcareToggle) return;
+
+    // In NYC, nanny is a premium option (p80+ tier)
+    // In Singapore, domestic helpers are culturally common at all income levels
+    const nycHighTiers = ['p80', 'p95', 'elite'];
+    const showNanny = state.location === 'sg' || nycHighTiers.includes(state.tier);
+
+    const options = [
+        { value: 'none', label: 'None/Family' },
+        { value: 'parttime', label: 'Part-time' },
+        { value: 'daycare', label: 'Daycare' }
+    ];
+
+    if (showNanny) {
+        options.push({ value: 'nanny', label: state.location === 'sg' ? 'Helper' : 'Nanny' });
+    }
+
+    options.push({ value: 'premium', label: 'Premium' });
+
+    // Check if current selection is still valid
+    const validValues = options.map(o => o.value);
+    if (!validValues.includes(state.childcareType)) {
+        // Reset to daycare if current selection is no longer available
+        state.childcareType = 'daycare';
+    }
+
+    // Rebuild the toggle buttons
+    childcareToggle.innerHTML = options.map(opt =>
+        `<button class="kc-toggle-btn${state.childcareType === opt.value ? ' active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+    ).join('');
+
+    // Re-attach event listeners
+    childcareToggle.querySelectorAll('.kc-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            childcareToggle.querySelectorAll('.kc-toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.childcareType = btn.dataset.value;
+            updateChildcareCost();
+            recalculate();
+        });
+    });
+
+    // Update hint text
+    const hints = {
+        nyc: 'Daycare NYC: $25k-$45k. Nanny NYC: $70k-$120k (incl taxes).',
+        sg: 'Daycare: $12k-$20k. Helper: $18k-$28k (incl levy). Premium: $35k-$55k.'
+    };
+    const hintEl = document.getElementById('childcareHint');
+    if (hintEl) {
+        hintEl.textContent = hints[state.location] || hints.nyc;
+    }
 }
 
 function updateFoodCost() {
@@ -5525,47 +5725,65 @@ function updateCharts(data, categoryTotals, savingsData, incomeData = [], alloca
         }
     });
 
-    // Combined Capital Deployment & Net Worth Chart
-    const capitalWealthCtx = document.getElementById('capitalWealthChart').getContext('2d');
-    if (capitalWealthChart) capitalWealthChart.destroy();
+    // Income Progression Over Time Chart
+    const incomeProgressionCtx = document.getElementById('incomeProgressionChart').getContext('2d');
+    if (incomeProgressionChart) incomeProgressionChart.destroy();
 
-    capitalWealthChart = new Chart(capitalWealthCtx, {
+    // Calculate income stats for the stat cards
+    const incomeValues = incomeData.map(d => d.grossIncome);
+    const peakIncome = Math.max(...incomeValues);
+    const avgIncome = incomeValues.reduce((a, b) => a + b, 0) / incomeValues.length;
+    const totalEarned = incomeValues.reduce((a, b) => a + b, 0);
+    const incomeGrowthPct = ((incomeValues[incomeValues.length - 1] - incomeValues[0]) / incomeValues[0] * 100).toFixed(0);
+
+    // Update stat cards
+    safeSetText('statPeakIncome', formatMoney(peakIncome));
+    safeSetText('statAvgIncome', formatMoney(avgIncome));
+    safeSetText('statTotalEarned', formatMoney(totalEarned));
+    safeSetText('statIncomeGrowthPct', '+' + incomeGrowthPct + '%');
+
+    incomeProgressionChart = new Chart(incomeProgressionCtx, {
         type: 'line',
         data: {
             labels,
             datasets: [
                 {
-                    label: 'Net Worth',
-                    data: savingsData.map(d => d.netWorth),
+                    label: 'Gross Household Income',
+                    data: incomeData.map(d => d.grossIncome),
                     borderColor: '#22c55e',
                     backgroundColor: 'rgba(34, 197, 94, 0.15)',
                     fill: true,
                     tension: 0.3,
                     borderWidth: 3,
-                    pointRadius: 0,
-                    yAxisID: 'y'
+                    pointRadius: 0
                 },
                 {
-                    label: 'Cumulative Costs',
-                    data: data.map(d => d.cumulative),
-                    borderColor: '#ef4444',
-                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                    fill: true,
-                    tension: 0.3,
-                    borderWidth: 3,
-                    pointRadius: 0,
-                    yAxisID: 'y'
-                },
-                {
-                    label: 'Total Contributions',
-                    data: savingsData.map(d => d.contributions),
+                    label: 'Primary Earner',
+                    data: incomeData.map(d => d.primaryIncome + (d.bonus || 0) + (d.equity || 0)),
                     borderColor: '#3b82f6',
+                    fill: false,
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointRadius: 0
+                },
+                {
+                    label: 'Spouse/Partner 2',
+                    data: incomeData.map(d => d.spouse2Income || 0),
+                    borderColor: '#a855f7',
+                    fill: false,
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointRadius: 0
+                },
+                {
+                    label: 'After-Tax Income',
+                    data: incomeData.map(d => d.afterTaxIncome),
+                    borderColor: '#f97316',
                     borderDash: [5, 5],
                     fill: false,
                     tension: 0.3,
                     borderWidth: 2,
-                    pointRadius: 0,
-                    yAxisID: 'y'
+                    pointRadius: 0
                 }
             ]
         },
@@ -5582,15 +5800,14 @@ function updateCharts(data, categoryTotals, savingsData, incomeData = [], alloca
                         label: ctx => ctx.dataset.label + ': ' + formatMoney(ctx.raw),
                         afterBody: function(context) {
                             const idx = context[0].dataIndex;
-                            const netWorth = savingsData[idx].netWorth;
-                            const cumCost = data[idx].cumulative;
-                            const diff = netWorth - cumCost;
-                            return [
-                                '',
-                                diff >= 0 ?
-                                    `Wealth exceeds spending by ${formatMoney(diff)}` :
-                                    `Spending exceeds wealth by ${formatMoney(Math.abs(diff))}`
-                            ];
+                            const yearData = incomeData[idx];
+                            const lines = [];
+                            if (yearData.bonus > 0) lines.push(`Bonus: ${formatMoney(yearData.bonus)}`);
+                            if (yearData.equity > 0) lines.push(`Equity: ${formatMoney(yearData.equity)}`);
+                            if (yearData.events && yearData.events.length > 0) {
+                                lines.push('', 'Events: ' + yearData.events.join(', '));
+                            }
+                            return lines;
                         }
                     }
                 }
