@@ -655,6 +655,75 @@
                 </div>
                 <p class="kc-helper-text" id="tierDescription">P50 (Median): Middle-class lifestyle with moderate housing, public K-12, and standard childcare.</p>
 
+                <label style="font-size: 0.75rem; color: #94a3b8; display: block; margin: 0.75rem 0 0.4rem;">Profession/Career Path</label>
+                <select id="profession" style="width: 100%; padding: 0.5rem; background: #1e293b; border: 1px solid #475569; border-radius: 6px; color: #f1f5f9; font-size: 0.85rem;">
+                    <optgroup label="General">
+                        <option value="median" selected>Median Worker (All Occupations)</option>
+                    </optgroup>
+                    <optgroup label="Technology">
+                        <option value="software_engineer">Software Engineer</option>
+                        <option value="data_scientist">Data Scientist</option>
+                        <option value="product_manager">Product Manager</option>
+                        <option value="it_manager">IT Manager</option>
+                        <option value="cybersecurity">Cybersecurity Specialist</option>
+                    </optgroup>
+                    <optgroup label="Finance & Business">
+                        <option value="investment_banker">Investment Banker</option>
+                        <option value="financial_analyst">Financial Analyst</option>
+                        <option value="management_consultant">Management Consultant</option>
+                        <option value="accountant">Accountant (CPA)</option>
+                        <option value="actuary">Actuary</option>
+                    </optgroup>
+                    <optgroup label="Healthcare">
+                        <option value="physician">Physician (MD)</option>
+                        <option value="nurse_practitioner">Nurse Practitioner</option>
+                        <option value="pharmacist">Pharmacist</option>
+                        <option value="dentist">Dentist</option>
+                        <option value="physical_therapist">Physical Therapist</option>
+                    </optgroup>
+                    <optgroup label="Legal">
+                        <option value="corporate_lawyer">Corporate Lawyer</option>
+                        <option value="public_defender">Public Defender</option>
+                        <option value="paralegal">Paralegal</option>
+                    </optgroup>
+                    <optgroup label="Skilled Trades">
+                        <option value="electrician">Electrician</option>
+                        <option value="plumber">Plumber</option>
+                        <option value="hvac_technician">HVAC Technician</option>
+                        <option value="carpenter">Carpenter</option>
+                        <option value="welder">Welder</option>
+                    </optgroup>
+                    <optgroup label="Education">
+                        <option value="teacher_k12">K-12 Teacher</option>
+                        <option value="professor">Professor</option>
+                        <option value="school_administrator">School Administrator</option>
+                    </optgroup>
+                    <optgroup label="Creative & Media">
+                        <option value="graphic_designer">Graphic Designer</option>
+                        <option value="marketing_manager">Marketing Manager</option>
+                        <option value="journalist">Journalist</option>
+                        <option value="architect">Architect</option>
+                    </optgroup>
+                    <optgroup label="Service & Retail">
+                        <option value="retail_manager">Retail Manager</option>
+                        <option value="restaurant_manager">Restaurant Manager</option>
+                        <option value="sales_representative">Sales Representative</option>
+                    </optgroup>
+                    <optgroup label="Government & Public">
+                        <option value="federal_employee">Federal Employee (GS)</option>
+                        <option value="police_officer">Police Officer</option>
+                        <option value="firefighter">Firefighter</option>
+                        <option value="social_worker">Social Worker</option>
+                    </optgroup>
+                    <optgroup label="Construction & Engineering">
+                        <option value="civil_engineer">Civil Engineer</option>
+                        <option value="mechanical_engineer">Mechanical Engineer</option>
+                        <option value="construction_manager">Construction Manager</option>
+                        <option value="surveyor">Land Surveyor</option>
+                    </optgroup>
+                </select>
+                <p class="kc-helper-text" id="professionDescription">US median across all occupations (BLS)</p>
+
                 <div class="kc-input-row" style="margin-top: 0.75rem;">
                     <label>Number of children</label>
                     <input type="number" id="numKids" value="2" min="1" max="8" step="1">
@@ -678,6 +747,33 @@
                         <div class="kc-input-row">
                             <label>First child birth year</label>
                             <input type="number" id="firstChildYear" value="2025" min="2020" max="2035" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultural Milestones -->
+                <div class="kc-advanced">
+                    <button class="kc-advanced-toggle" onclick="toggleAdvanced(this)">
+                        <span class="arrow">&#9654;</span> Cultural & Religious Milestones
+                    </button>
+                    <div class="kc-advanced-content">
+                        <p class="kc-helper-text" style="margin-bottom: 0.75rem;">Select which cultural/religious milestones to include in cost projections:</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #cbd5e1;">
+                                <input type="checkbox" id="culturalJewish" style="accent-color: #7c3aed;"> Bar/Bat Mitzvah (~$25k)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #cbd5e1;">
+                                <input type="checkbox" id="culturalLatin" style="accent-color: #7c3aed;"> Quinceañera (~$15k)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #cbd5e1;">
+                                <input type="checkbox" id="culturalCatholic" style="accent-color: #7c3aed;"> First Communion (~$2k)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #cbd5e1;">
+                                <input type="checkbox" id="culturalSweetSixteen" style="accent-color: #7c3aed;"> Sweet 16 Party (~$8k)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #cbd5e1;">
+                                <input type="checkbox" id="culturalBaptism" style="accent-color: #7c3aed;"> Baptism/Christening (~$1.5k)
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -2195,15 +2291,85 @@ const taxRates = {
     optimized: { low: 18, mid: 22, high: 25 } // Full legal optimization
 };
 
+// Safe DOM helper functions
+function safeSetText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+}
+
+function safeSetHTML(id, html) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+}
+
+function safeSetValue(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+}
+
+// Profession data with salary and career progression info
+const professionData = {
+    median: { label: 'Median Worker', startingSalary: { p20: 28000, p40: 40000, p50: 56000, p60: 72000, p80: 100000, p95: 155000, elite: 280000 }, annualRaise: 3, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 4, jobChangeRaise: 12, bonusTarget: 5, description: 'US median across all occupations (BLS)' },
+    software_engineer: { label: 'Software Engineer', startingSalary: { p20: 65000, p40: 85000, p50: 110000, p60: 130000, p80: 180000, p95: 280000, elite: 450000 }, annualRaise: 4.5, promotionCadence: 2.5, promotionRaise: 18, jobChangeCadence: 3, jobChangeRaise: 22, bonusTarget: 15, description: 'High growth, equity potential, age bias concerns' },
+    data_scientist: { label: 'Data Scientist', startingSalary: { p20: 70000, p40: 90000, p50: 120000, p60: 145000, p80: 200000, p95: 300000, elite: 500000 }, annualRaise: 5, promotionCadence: 3, promotionRaise: 20, jobChangeCadence: 3, jobChangeRaise: 25, bonusTarget: 18, description: 'ML/AI specialization commands premium' },
+    product_manager: { label: 'Product Manager', startingSalary: { p20: 60000, p40: 80000, p50: 105000, p60: 130000, p80: 180000, p95: 280000, elite: 450000 }, annualRaise: 4, promotionCadence: 3, promotionRaise: 22, jobChangeCadence: 3, jobChangeRaise: 25, bonusTarget: 15, description: 'Broad skill set, management path' },
+    it_manager: { label: 'IT Manager', startingSalary: { p20: 55000, p40: 72000, p50: 95000, p60: 115000, p80: 150000, p95: 200000, elite: 300000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 5, jobChangeRaise: 18, bonusTarget: 12, description: 'Infrastructure/operations leadership' },
+    cybersecurity: { label: 'Cybersecurity', startingSalary: { p20: 60000, p40: 80000, p50: 105000, p60: 130000, p80: 175000, p95: 250000, elite: 400000 }, annualRaise: 5, promotionCadence: 3, promotionRaise: 18, jobChangeCadence: 3, jobChangeRaise: 22, bonusTarget: 12, description: 'High demand, certifications valued' },
+    investment_banker: { label: 'Investment Banker', startingSalary: { p20: 85000, p40: 120000, p50: 175000, p60: 250000, p80: 400000, p95: 800000, elite: 2500000 }, annualRaise: 5, promotionCadence: 2, promotionRaise: 30, jobChangeCadence: 3, jobChangeRaise: 35, bonusTarget: 100, description: 'High comp, brutal hours, bonus-heavy' },
+    financial_analyst: { label: 'Financial Analyst', startingSalary: { p20: 50000, p40: 65000, p50: 85000, p60: 105000, p80: 150000, p95: 220000, elite: 350000 }, annualRaise: 4, promotionCadence: 3, promotionRaise: 18, jobChangeCadence: 4, jobChangeRaise: 20, bonusTarget: 15, description: 'Corporate finance, steady progression' },
+    management_consultant: { label: 'Management Consultant', startingSalary: { p20: 70000, p40: 95000, p50: 135000, p60: 170000, p80: 280000, p95: 500000, elite: 1200000 }, annualRaise: 5, promotionCadence: 2, promotionRaise: 25, jobChangeCadence: 3, jobChangeRaise: 30, bonusTarget: 25, description: 'MBB track, partner potential' },
+    accountant: { label: 'Accountant (CPA)', startingSalary: { p20: 45000, p40: 55000, p50: 70000, p60: 85000, p80: 120000, p95: 180000, elite: 300000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 5, jobChangeRaise: 15, bonusTarget: 10, description: 'Stable career, partnership track' },
+    actuary: { label: 'Actuary', startingSalary: { p20: 60000, p40: 75000, p50: 95000, p60: 120000, p80: 170000, p95: 250000, elite: 400000 }, annualRaise: 4, promotionCadence: 3, promotionRaise: 18, jobChangeCadence: 4, jobChangeRaise: 18, bonusTarget: 15, description: 'Exam-based advancement, excellent job security' },
+    physician: { label: 'Physician (MD)', startingSalary: { p20: 180000, p40: 220000, p50: 280000, p60: 350000, p80: 450000, p95: 650000, elite: 1200000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 7, jobChangeRaise: 15, bonusTarget: 10, description: 'Delayed start (30+), very stable, high debt' },
+    nurse_practitioner: { label: 'Nurse Practitioner', startingSalary: { p20: 85000, p40: 100000, p50: 115000, p60: 130000, p80: 155000, p95: 190000, elite: 250000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 12, bonusTarget: 5, description: 'High demand, excellent job security' },
+    pharmacist: { label: 'Pharmacist', startingSalary: { p20: 100000, p40: 115000, p50: 128000, p60: 140000, p80: 160000, p95: 185000, elite: 220000 }, annualRaise: 2, promotionCadence: 6, promotionRaise: 10, jobChangeCadence: 6, jobChangeRaise: 10, bonusTarget: 5, description: 'Saturating market, retail pharmacy declining' },
+    dentist: { label: 'Dentist', startingSalary: { p20: 130000, p40: 160000, p50: 180000, p60: 210000, p80: 280000, p95: 400000, elite: 700000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 10, jobChangeRaise: 10, bonusTarget: 0, description: 'Private practice potential, high debt' },
+    physical_therapist: { label: 'Physical Therapist', startingSalary: { p20: 65000, p40: 75000, p50: 88000, p60: 100000, p80: 115000, p95: 135000, elite: 180000 }, annualRaise: 2, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 10, bonusTarget: 5, description: 'Physically demanding, aging population = demand' },
+    corporate_lawyer: { label: 'Corporate Lawyer', startingSalary: { p20: 80000, p40: 120000, p50: 170000, p60: 215000, p80: 300000, p95: 500000, elite: 1000000 }, annualRaise: 5, promotionCadence: 3, promotionRaise: 20, jobChangeCadence: 4, jobChangeRaise: 25, bonusTarget: 25, description: 'BigLaw track, partnership potential' },
+    public_defender: { label: 'Public Defender', startingSalary: { p20: 50000, p40: 58000, p50: 68000, p60: 78000, p80: 95000, p95: 120000, elite: 150000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 8, jobChangeRaise: 10, bonusTarget: 0, description: 'Public service, loan forgiveness eligible' },
+    paralegal: { label: 'Paralegal', startingSalary: { p20: 35000, p40: 45000, p50: 55000, p60: 65000, p80: 80000, p95: 100000, elite: 130000 }, annualRaise: 2.5, promotionCadence: 4, promotionRaise: 10, jobChangeCadence: 4, jobChangeRaise: 12, bonusTarget: 5, description: 'Stable support role, limited ceiling' },
+    electrician: { label: 'Electrician', startingSalary: { p20: 35000, p40: 48000, p50: 60000, p60: 75000, p80: 95000, p95: 130000, elite: 200000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 5, jobChangeRaise: 15, bonusTarget: 5, description: 'Union benefits, own-business potential' },
+    plumber: { label: 'Plumber', startingSalary: { p20: 32000, p40: 45000, p50: 58000, p60: 72000, p80: 92000, p95: 125000, elite: 180000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 5, jobChangeRaise: 15, bonusTarget: 5, description: 'Essential trade, recession-resistant' },
+    hvac_technician: { label: 'HVAC Technician', startingSalary: { p20: 32000, p40: 42000, p50: 52000, p60: 65000, p80: 82000, p95: 110000, elite: 160000 }, annualRaise: 3, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 5, jobChangeRaise: 12, bonusTarget: 5, description: 'Growing demand, certification-based' },
+    carpenter: { label: 'Carpenter', startingSalary: { p20: 30000, p40: 40000, p50: 52000, p60: 65000, p80: 85000, p95: 115000, elite: 170000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 4, jobChangeRaise: 12, bonusTarget: 0, description: 'Project-based, craftsmanship valued' },
+    welder: { label: 'Welder', startingSalary: { p20: 30000, p40: 40000, p50: 48000, p60: 58000, p80: 75000, p95: 100000, elite: 150000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 4, jobChangeRaise: 12, bonusTarget: 0, description: 'Specialized welders command premium' },
+    teacher_k12: { label: 'K-12 Teacher', startingSalary: { p20: 38000, p40: 48000, p50: 62000, p60: 75000, p80: 95000, p95: 120000, elite: 160000 }, annualRaise: 2, promotionCadence: 10, promotionRaise: 8, jobChangeCadence: 10, jobChangeRaise: 5, bonusTarget: 0, description: 'Step increases, pension, summers off' },
+    professor: { label: 'Professor', startingSalary: { p20: 55000, p40: 72000, p50: 95000, p60: 120000, p80: 165000, p95: 230000, elite: 400000 }, annualRaise: 2, promotionCadence: 7, promotionRaise: 20, jobChangeCadence: 10, jobChangeRaise: 15, bonusTarget: 0, description: 'Tenure track, research grants, sabbaticals' },
+    school_administrator: { label: 'School Administrator', startingSalary: { p20: 60000, p40: 78000, p50: 98000, p60: 120000, p80: 160000, p95: 210000, elite: 300000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 15, jobChangeCadence: 6, jobChangeRaise: 12, bonusTarget: 5, description: 'Leadership path, district advancement' },
+    graphic_designer: { label: 'Graphic Designer', startingSalary: { p20: 32000, p40: 42000, p50: 55000, p60: 68000, p80: 90000, p95: 130000, elite: 200000 }, annualRaise: 2.5, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 3, jobChangeRaise: 15, bonusTarget: 5, description: 'Creative field, portfolio-driven' },
+    marketing_manager: { label: 'Marketing Manager', startingSalary: { p20: 50000, p40: 68000, p50: 90000, p60: 115000, p80: 160000, p95: 240000, elite: 400000 }, annualRaise: 4, promotionCadence: 3, promotionRaise: 18, jobChangeCadence: 3, jobChangeRaise: 22, bonusTarget: 15, description: 'CMO track, brand expertise valued' },
+    journalist: { label: 'Journalist', startingSalary: { p20: 28000, p40: 38000, p50: 50000, p60: 65000, p80: 90000, p95: 140000, elite: 250000 }, annualRaise: 2, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 4, jobChangeRaise: 15, bonusTarget: 0, description: 'Declining industry, pivot to digital' },
+    architect: { label: 'Architect', startingSalary: { p20: 45000, p40: 58000, p50: 80000, p60: 100000, p80: 140000, p95: 200000, elite: 350000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 5, jobChangeRaise: 18, bonusTarget: 10, description: 'Licensure required, partner track' },
+    retail_manager: { label: 'Retail Manager', startingSalary: { p20: 30000, p40: 40000, p50: 52000, p60: 65000, p80: 85000, p95: 120000, elite: 180000 }, annualRaise: 2, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 3, jobChangeRaise: 15, bonusTarget: 10, description: 'District/regional management path' },
+    restaurant_manager: { label: 'Restaurant Manager', startingSalary: { p20: 35000, p40: 45000, p50: 55000, p60: 68000, p80: 85000, p95: 120000, elite: 180000 }, annualRaise: 2.5, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 3, jobChangeRaise: 15, bonusTarget: 10, description: 'Long hours, ownership potential' },
+    sales_representative: { label: 'Sales Representative', startingSalary: { p20: 35000, p40: 50000, p50: 70000, p60: 95000, p80: 140000, p95: 220000, elite: 400000 }, annualRaise: 3, promotionCadence: 3, promotionRaise: 15, jobChangeCadence: 3, jobChangeRaise: 20, bonusTarget: 40, description: 'High variance, commission-heavy' },
+    federal_employee: { label: 'Federal Employee (GS)', startingSalary: { p20: 45000, p40: 60000, p50: 78000, p60: 95000, p80: 130000, p95: 175000, elite: 220000 }, annualRaise: 2.5, promotionCadence: 4, promotionRaise: 12, jobChangeCadence: 8, jobChangeRaise: 8, bonusTarget: 3, description: 'Excellent benefits, pension, job security' },
+    police_officer: { label: 'Police Officer', startingSalary: { p20: 45000, p40: 55000, p50: 68000, p60: 80000, p80: 100000, p95: 135000, elite: 180000 }, annualRaise: 3, promotionCadence: 5, promotionRaise: 15, jobChangeCadence: 10, jobChangeRaise: 8, bonusTarget: 5, description: 'Pension, overtime, early retirement option' },
+    firefighter: { label: 'Firefighter', startingSalary: { p20: 40000, p40: 52000, p50: 65000, p60: 78000, p80: 98000, p95: 130000, elite: 175000 }, annualRaise: 3, promotionCadence: 5, promotionRaise: 15, jobChangeCadence: 15, jobChangeRaise: 5, bonusTarget: 5, description: 'Pension, schedule allows side work' },
+    social_worker: { label: 'Social Worker', startingSalary: { p20: 35000, p40: 45000, p50: 55000, p60: 65000, p80: 80000, p95: 100000, elite: 130000 }, annualRaise: 2, promotionCadence: 5, promotionRaise: 10, jobChangeCadence: 5, jobChangeRaise: 10, bonusTarget: 0, description: 'PSLF eligible, stable demand' },
+    civil_engineer: { label: 'Civil Engineer', startingSalary: { p20: 55000, p40: 68000, p50: 85000, p60: 102000, p80: 135000, p95: 185000, elite: 280000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 5, jobChangeRaise: 15, bonusTarget: 10, description: 'PE license required for advancement' },
+    mechanical_engineer: { label: 'Mechanical Engineer', startingSalary: { p20: 58000, p40: 72000, p50: 88000, p60: 105000, p80: 140000, p95: 195000, elite: 300000 }, annualRaise: 3, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 5, jobChangeRaise: 15, bonusTarget: 10, description: 'Versatile, many industries' },
+    construction_manager: { label: 'Construction Manager', startingSalary: { p20: 50000, p40: 68000, p50: 85000, p60: 105000, p80: 145000, p95: 210000, elite: 350000 }, annualRaise: 3.5, promotionCadence: 4, promotionRaise: 15, jobChangeCadence: 4, jobChangeRaise: 18, bonusTarget: 15, description: 'Project-based, cyclical demand' },
+    surveyor: { label: 'Land Surveyor', startingSalary: { p20: 40000, p40: 52000, p50: 65000, p60: 78000, p80: 95000, p95: 125000, elite: 175000 }, annualRaise: 2.5, promotionCadence: 5, promotionRaise: 12, jobChangeCadence: 6, jobChangeRaise: 12, bonusTarget: 5, description: 'License required, stable niche' }
+};
+
 // State object with all inputs
 const state = {
     // Location & Tier
     location: 'nyc',
     tier: 'p50',
+    profession: 'median',
     numKids: 2,
     kidSpacing: 2,
     planningYears: 25,
     firstChildYear: 2025,
+
+    // Cultural/Religious Milestones
+    culturalJewish: false,
+    culturalLatin: false,
+    culturalCatholic: false,
+    culturalSweetSixteen: false,
+    culturalBaptism: false,
 
     // Income & Tax
     incomeType: 'dual',
@@ -2394,7 +2560,7 @@ const state = {
 const tierPresets = {
     nyc: {
         p20: {
-            grossIncome: 65000,
+            grossIncome: 65000, savingsRate: 5,
             monthlyRent: 2200, housingTier: 'minimal', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 2400,
             k12Path: 'public', k12Annual: 0, collegePath: 'community', collegePerChild: 40000,
@@ -2411,7 +2577,7 @@ const tierPresets = {
             layoffProbability: 5, spouse2Income: 35000
         },
         p40: {
-            grossIncome: 120000,
+            grossIncome: 120000, savingsRate: 8,
             monthlyRent: 3500, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 3600,
             k12Path: 'public', k12Annual: 0, collegePath: 'instate', collegePerChild: 100000,
@@ -2428,7 +2594,7 @@ const tierPresets = {
             layoffProbability: 4, spouse2Income: 55000
         },
         p50: {
-            grossIncome: 180000,
+            grossIncome: 180000, savingsRate: 12,
             monthlyRent: 4800, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 1500, renovationBudget: 15000, utilitiesAnnual: 4200,
             k12Path: 'public', k12Annual: 0, collegePath: 'instate', collegePerChild: 120000,
@@ -2445,7 +2611,7 @@ const tierPresets = {
             layoffProbability: 3, spouse2Income: 80000
         },
         p60: {
-            grossIncome: 250000,
+            grossIncome: 250000, savingsRate: 15,
             monthlyRent: 6000, housingTier: 'standard', ownership: 'rent',
             maintenanceAnnual: 3000, renovationBudget: 25000, utilitiesAnnual: 4800,
             k12Path: 'public', k12Annual: 0, collegePath: 'outstate', collegePerChild: 180000,
@@ -2462,7 +2628,7 @@ const tierPresets = {
             layoffProbability: 3, spouse2Income: 100000
         },
         p80: {
-            grossIncome: 450000,
+            grossIncome: 450000, savingsRate: 20,
             monthlyRent: 8500, housingTier: 'comfort', ownership: 'rent',
             maintenanceAnnual: 8000, renovationBudget: 50000, utilitiesAnnual: 7200,
             k12Path: 'mixed', k12Annual: 50000, collegePath: 'private', collegePerChild: 300000,
@@ -2479,7 +2645,7 @@ const tierPresets = {
             layoffProbability: 2, spouse2Income: 150000
         },
         p95: {
-            grossIncome: 900000,
+            grossIncome: 900000, savingsRate: 25,
             monthlyRent: 15000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 20000, renovationBudget: 100000, utilitiesAnnual: 12000,
             k12Path: 'private', k12Annual: 165000, collegePath: 'ivy', collegePerChild: 380000,
@@ -2496,7 +2662,7 @@ const tierPresets = {
             layoffProbability: 2, spouse2Income: 250000
         },
         elite: {
-            grossIncome: 3000000,
+            grossIncome: 3000000, savingsRate: 30,
             monthlyRent: 35000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 40000, renovationBudget: 200000, utilitiesAnnual: 18000,
             k12Path: 'elite', k12Annual: 210000, collegePath: 'ivy', collegePerChild: 450000,
@@ -2515,7 +2681,7 @@ const tierPresets = {
     },
     sg: {
         p20: {
-            grossIncome: 50000,
+            grossIncome: 50000, savingsRate: 5,
             monthlyRent: 1600, housingTier: 'minimal', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 1800,
             k12Path: 'public', k12Annual: 4000, collegePath: 'instate', collegePerChild: 50000,
@@ -2532,7 +2698,7 @@ const tierPresets = {
             layoffProbability: 3, spouse2Income: 25000
         },
         p40: {
-            grossIncome: 95000,
+            grossIncome: 95000, savingsRate: 8,
             monthlyRent: 2800, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 0, renovationBudget: 0, utilitiesAnnual: 2200,
             k12Path: 'public', k12Annual: 15000, collegePath: 'instate', collegePerChild: 80000,
@@ -2549,7 +2715,7 @@ const tierPresets = {
             layoffProbability: 2, spouse2Income: 45000
         },
         p50: {
-            grossIncome: 160000,
+            grossIncome: 160000, savingsRate: 12,
             monthlyRent: 4200, housingTier: 'modest', ownership: 'rent',
             maintenanceAnnual: 1200, renovationBudget: 12000, utilitiesAnnual: 3000,
             k12Path: 'mixed', k12Annual: 40000, collegePath: 'instate', collegePerChild: 120000,
@@ -2566,7 +2732,7 @@ const tierPresets = {
             layoffProbability: 2, spouse2Income: 70000
         },
         p60: {
-            grossIncome: 220000,
+            grossIncome: 220000, savingsRate: 15,
             monthlyRent: 5800, housingTier: 'standard', ownership: 'rent',
             maintenanceAnnual: 2000, renovationBudget: 20000, utilitiesAnnual: 3600,
             k12Path: 'mixed', k12Annual: 60000, collegePath: 'outstate', collegePerChild: 200000,
@@ -2583,7 +2749,7 @@ const tierPresets = {
             layoffProbability: 2, spouse2Income: 90000
         },
         p80: {
-            grossIncome: 400000,
+            grossIncome: 400000, savingsRate: 20,
             monthlyRent: 9000, housingTier: 'comfort', ownership: 'rent',
             maintenanceAnnual: 6000, renovationBudget: 40000, utilitiesAnnual: 6000,
             k12Path: 'private', k12Annual: 120000, collegePath: 'private', collegePerChild: 320000,
@@ -2600,7 +2766,7 @@ const tierPresets = {
             layoffProbability: 1, spouse2Income: 130000
         },
         p95: {
-            grossIncome: 850000,
+            grossIncome: 850000, savingsRate: 25,
             monthlyRent: 16000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 15000, renovationBudget: 80000, utilitiesAnnual: 10000,
             k12Path: 'elite', k12Annual: 180000, collegePath: 'ivy', collegePerChild: 420000,
@@ -2617,7 +2783,7 @@ const tierPresets = {
             layoffProbability: 1, spouse2Income: 220000
         },
         elite: {
-            grossIncome: 2800000,
+            grossIncome: 2800000, savingsRate: 30,
             monthlyRent: 30000, housingTier: 'luxury', ownership: 'rent',
             maintenanceAnnual: 30000, renovationBudget: 150000, utilitiesAnnual: 15000,
             k12Path: 'elite', k12Annual: 200000, collegePath: 'ivy', collegePerChild: 500000,
@@ -2726,7 +2892,10 @@ function getLocationInsight(location, numKids) {
         }
     };
 
-    const loc = insights[location];
+    const loc = insights[location] || insights['nyc']; // Default to NYC if location not found
+    if (!loc) {
+        return { title: 'Cost Dynamics', content: '<p>Insights for this location coming soon.</p>' };
+    }
     const kidKey = Math.min(numKids, 4); // Cap at 4+ for insights
     const kidInsights = loc.byKids[kidKey] || loc.byKids[2]; // Default to 2 kids if not found
 
@@ -2823,28 +2992,34 @@ let allocationChart = null;         // Investment allocation glide path
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
-    document.body.classList.add('kidcost-page');
+    try {
+        document.body.classList.add('kidcost-page');
 
-    // Hide TOC sidebar
-    const tocSidebar = document.getElementById('global-toc-sidebar');
-    const persistentToggle = document.getElementById('toc-persistent-toggle');
-    const mainWrapper = document.getElementById('main-content-wrapper');
+        // Hide TOC sidebar
+        const tocSidebar = document.getElementById('global-toc-sidebar');
+        const persistentToggle = document.getElementById('toc-persistent-toggle');
+        const mainWrapper = document.getElementById('main-content-wrapper');
 
-    if (tocSidebar) tocSidebar.style.display = 'none';
-    if (persistentToggle) persistentToggle.style.display = 'none';
-    if (mainWrapper) {
-        mainWrapper.classList.remove('with-sidebar');
-        mainWrapper.classList.add('without-sidebar');
+        if (tocSidebar) tocSidebar.style.display = 'none';
+        if (persistentToggle) persistentToggle.style.display = 'none';
+        if (mainWrapper) {
+            mainWrapper.classList.remove('with-sidebar');
+            mainWrapper.classList.add('without-sidebar');
+        }
+
+        setupToggleGroups();
+        setupInputListeners();
+        setupCollapsibleCards();
+        applyPresets();
+        updateChildCountInsight();
+        updateLocationInsight();
+        updateSourcesSection();
+        recalculate();
+
+        console.log('KidCost Calculator initialized successfully');
+    } catch (e) {
+        console.error('Error initializing KidCost Calculator:', e);
     }
-
-    setupToggleGroups();
-    setupInputListeners();
-    setupCollapsibleCards();
-    applyPresets();
-    updateChildCountInsight();
-    updateLocationInsight();
-    updateSourcesSection();
-    recalculate();
 });
 
 function toggleAdvanced(btn) {
@@ -2865,8 +3040,13 @@ function toggleCollapsibleCard(header) {
 }
 
 function setupCollapsibleCards() {
-    document.querySelectorAll('.kc-card.collapsible .kc-card-header').forEach(header => {
-        header.addEventListener('click', () => toggleCollapsibleCard(header));
+    const headers = document.querySelectorAll('.kc-card.collapsible .kc-card-header');
+    console.log('Setting up collapsible cards, found:', headers.length, 'headers');
+    headers.forEach(header => {
+        header.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent event bubbling issues
+            toggleCollapsibleCard(header);
+        });
     });
 }
 
@@ -3036,6 +3216,9 @@ function setupInputListeners() {
             if (id === 'taxStrategy') {
                 updateTaxRate();
             }
+            if (id === 'profession') {
+                applyProfessionSettings();
+            }
             recalculate();
         });
     });
@@ -3062,6 +3245,12 @@ function setupInputListeners() {
                     document.getElementById('privateChefAnnual').value = 0;
                 }
             }
+
+            // Handle cultural milestone checkboxes (these trigger chart updates)
+            if (id.startsWith('cultural')) {
+                // Cultural settings are already updated in state above
+            }
+
             recalculate();
         });
     });
@@ -3120,6 +3309,32 @@ function setActiveToggle(groupId, value) {
     document.querySelectorAll(`#${groupId} .kc-toggle-btn`).forEach(btn => {
         btn.classList.toggle('active', btn.dataset.value === value);
     });
+}
+
+// Apply profession-specific career settings
+function applyProfessionSettings() {
+    const prof = professionData[state.profession] || professionData.median;
+
+    // Update career progression settings based on profession
+    const startingSalary = prof.startingSalary[state.tier] || prof.startingSalary.p50;
+    state.startingSalary = startingSalary;
+    state.annualRaisePct = prof.annualRaise;
+    state.promotionCadence = Math.round(prof.promotionCadence);
+    state.promotionRaisePct = prof.promotionRaise;
+    state.jobChangeCadence = prof.jobChangeCadence;
+    state.jobChangeRaisePct = prof.jobChangeRaise;
+    state.bonusTargetPct = prof.bonusTarget;
+
+    // Update input fields
+    const fields = ['startingSalary', 'annualRaisePct', 'promotionCadence', 'promotionRaisePct', 'jobChangeCadence', 'jobChangeRaisePct', 'bonusTargetPct'];
+    fields.forEach(field => {
+        const el = document.getElementById(field);
+        if (el) el.value = state[field];
+    });
+
+    // Update description
+    const descEl = document.getElementById('professionDescription');
+    if (descEl) descEl.textContent = prof.description;
 }
 
 function updateTaxRate() {
@@ -3411,15 +3626,31 @@ function updatePersonalExpenses() {
 }
 
 function updateLocationInsight() {
-    const insight = getLocationInsight(state.location, state.numKids);
-    document.getElementById('locationInsightTitle').textContent = insight.title;
-    document.getElementById('locationInsightContent').innerHTML = insight.content;
+    try {
+        const insight = getLocationInsight(state.location, state.numKids);
+        if (insight) {
+            const titleEl = document.getElementById('locationInsightTitle');
+            const contentEl = document.getElementById('locationInsightContent');
+            if (titleEl) titleEl.textContent = insight.title;
+            if (contentEl) contentEl.innerHTML = insight.content;
+        }
+    } catch (e) {
+        console.error('Error updating location insight:', e);
+    }
 }
 
 function updateChildCountInsight() {
-    const insight = getChildCountInsight(state.numKids, state.location);
-    document.getElementById('childCountInsightTitle').textContent = insight.title;
-    document.getElementById('childCountInsightContent').innerHTML = insight.content;
+    try {
+        const insight = getChildCountInsight(state.numKids, state.location);
+        if (insight) {
+            const titleEl = document.getElementById('childCountInsightTitle');
+            const contentEl = document.getElementById('childCountInsightContent');
+            if (titleEl) titleEl.textContent = insight.title;
+            if (contentEl) contentEl.innerHTML = insight.content;
+        }
+    } catch (e) {
+        console.error('Error updating child count insight:', e);
+    }
 }
 
 function updateTierInsight() {
@@ -3881,7 +4112,7 @@ function calculateStateCityTax(grossIncome, location) {
     } else if (location === 'austin') {
         // Texas - no state income tax
         stateTax = 0;
-    } else if (location === 'singapore') {
+    } else if (location === 'sg' || location === 'singapore') {
         // Singapore progressive tax (2024)
         const sgBrackets = [
             { min: 0, max: 20000, rate: 0 },
@@ -4253,7 +4484,7 @@ function recalculate() {
         let federalTax = 0;
         let stateCityTax = { stateTax: 0, cityTax: 0, totalLocalTax: 0 };
 
-        if (state.location !== 'singapore') {
+        if (state.location !== 'sg' && state.location !== 'singapore') {
             // US taxes
             const fedTaxData = calculateFederalTax(annualIncome, state.incomeType === 'dual' ? 'married' : 'single');
             federalTax = fedTaxData.totalFederal;
@@ -4352,46 +4583,51 @@ function recalculate() {
     const annualAvg = finalTotal / state.planningYears;
     const incomeShare = (annualAvg / state.grossIncome) * 100;
 
-    document.getElementById('statYear1').textContent = formatMoney(year1.total);
-    document.getElementById('statPeak').textContent = formatMoney(peak.total);
-    document.getElementById('statPeakYear').textContent = peak.collegeKids > 0 ?
-        `${peak.year} (${peak.collegeKids} in college)` : `Year ${peak.year}`;
-    document.getElementById('statTotal').textContent = formatMoney(finalTotal);
-    document.getElementById('statPerKid').textContent = `${formatMoney(finalTotal / state.numKids)} per child`;
-    document.getElementById('statPreTax').textContent = formatMoney(preTaxNeeded);
-    document.getElementById('statTaxRate').textContent = `@ ${state.effectiveTaxRate}% effective rate`;
-    document.getElementById('statMonthly').textContent = formatMoney(monthlyAvg);
-    document.getElementById('statIncomeShare').textContent = `${Math.round(incomeShare)}%`;
+    safeSetText('statYear1', formatMoney(year1.total));
+    safeSetText('statPeak', formatMoney(peak.total));
+    safeSetText('statPeakYear', peak.collegeKids > 0 ? `${peak.year} (${peak.collegeKids} in college)` : `Year ${peak.year}`);
+    safeSetText('statTotal', formatMoney(finalTotal));
+    safeSetText('statPerKid', `${formatMoney(finalTotal / state.numKids)} per child`);
+    safeSetText('statPreTax', formatMoney(preTaxNeeded));
+    safeSetText('statTaxRate', `@ ${state.effectiveTaxRate}% effective rate`);
+    safeSetText('statMonthly', formatMoney(monthlyAvg));
+    safeSetText('statIncomeShare', `${Math.round(incomeShare)}%`);
 
     // Calculate tax savings comparison
     updateTaxSavingsInsight(finalTotal);
 
     // Update savings stats
     const lastSavings = savingsData[savingsData.length - 1];
-    document.getElementById('statEndNetWorth').textContent = formatMoney(lastSavings.netWorth);
-    document.getElementById('statTotalContrib').textContent = formatMoney(totalContributions);
-    document.getElementById('statInvestGrowth').textContent = formatMoney(lastSavings.growth);
-    document.getElementById('statSavingsImpact').textContent = `${state.savingsRate}%`;
+    safeSetText('statEndNetWorth', formatMoney(lastSavings.netWorth));
+    safeSetText('statTotalContrib', formatMoney(totalContributions));
+    safeSetText('statInvestGrowth', formatMoney(lastSavings.growth));
+    safeSetText('statSavingsImpact', `${state.savingsRate}%`);
 
     // Financial planning stats
     const avgAnnualExpenses = finalTotal / state.planningYears;
-    const avgAnnualSavings = state.savingsEnabled ? state.grossIncome * (state.savingsRate / 100) : 0;
+    // Calculate average income over planning period (accounts for career progression)
+    const totalIncomeOverPeriod = incomeData.reduce((sum, d) => sum + d.grossIncome, 0);
+    const avgGrossIncome = totalIncomeOverPeriod / incomeData.length;
+    const avgAnnualSavings = state.savingsEnabled ? avgGrossIncome * (state.savingsRate / 100) : 0;
     const requiredAfterTax = avgAnnualExpenses + avgAnnualSavings;
     const requiredGrossIncome = requiredAfterTax / (1 - effectiveRate);
-    const incomeGap = state.grossIncome - requiredGrossIncome;
+    const incomeGap = avgGrossIncome - requiredGrossIncome;
 
-    document.getElementById('statRequiredIncome').textContent = formatMoney(requiredGrossIncome);
-    document.getElementById('statRequiredIncomeDesc').textContent = `To cover ${formatMoney(avgAnnualExpenses)}/yr expenses + ${state.savingsRate}% savings`;
+    safeSetText('statRequiredIncome', formatMoney(requiredGrossIncome));
+    safeSetText('statRequiredIncomeDesc', `To cover ${formatMoney(avgAnnualExpenses)}/yr expenses + ${state.savingsRate}% savings`);
 
     const gapElement = document.getElementById('statIncomeGap');
-    if (incomeGap >= 0) {
-        gapElement.textContent = '+' + formatMoney(incomeGap);
-        gapElement.style.color = '#22c55e';
-        document.getElementById('statIncomeGapDesc').textContent = 'Annual surplus available';
-    } else {
-        gapElement.textContent = '-' + formatMoney(Math.abs(incomeGap));
-        gapElement.style.color = '#ef4444';
-        document.getElementById('statIncomeGapDesc').textContent = 'Annual gap (adjust tier, savings, or income)';
+    const gapDescEl = document.getElementById('statIncomeGapDesc');
+    if (gapElement) {
+        if (incomeGap >= 0) {
+            gapElement.textContent = '+' + formatMoney(incomeGap);
+            gapElement.style.color = '#22c55e';
+            if (gapDescEl) gapDescEl.textContent = 'Annual surplus available';
+        } else {
+            gapElement.textContent = '-' + formatMoney(Math.abs(incomeGap));
+            gapElement.style.color = '#ef4444';
+            if (gapDescEl) gapDescEl.textContent = 'Annual gap (adjust tier, savings, or income)';
+        }
     }
 
     // Retirement planning (assume current age ~35, retire at 65)
@@ -4399,20 +4635,25 @@ function recalculate() {
     const currentAnnualSpending = avgAnnualExpenses;
     // 4% rule: need 25x annual spending for retirement
     const retirementTarget = currentAnnualSpending * 25 * Math.pow(1 + 0.03, yearsToRetirement); // Adjust for inflation
-    document.getElementById('statRetirementTarget').textContent = formatMoney(retirementTarget);
+    safeSetText('statRetirementTarget', formatMoney(retirementTarget));
 
     // On track calculation
     const projectedAtRetirement = state.currentSavings * Math.pow(1 + state.investmentReturn/100, yearsToRetirement) +
         avgAnnualSavings * (Math.pow(1 + state.investmentReturn/100, yearsToRetirement) - 1) / (state.investmentReturn/100);
     const onTrack = projectedAtRetirement >= retirementTarget * 0.8;
     const onTrackElement = document.getElementById('statOnTrack');
-    onTrackElement.textContent = onTrack ? 'On Track' : 'Behind';
-    onTrackElement.style.color = onTrack ? '#22c55e' : '#ef4444';
+    const onTrackDescEl = document.getElementById('statOnTrackDesc');
+    if (onTrackElement) {
+        onTrackElement.textContent = onTrack ? 'On Track' : 'Behind';
+        onTrackElement.style.color = onTrack ? '#22c55e' : '#ef4444';
+    }
     const pctOfTarget = Math.round((projectedAtRetirement / retirementTarget) * 100);
-    document.getElementById('statOnTrackDesc').textContent = `${pctOfTarget}% of target (${formatMoney(projectedAtRetirement)} proj.)`;
+    if (onTrackDescEl) {
+        onTrackDescEl.textContent = `${pctOfTarget}% of target (${formatMoney(projectedAtRetirement)} proj.)`;
+    }
 
     // Update investment strategy recommendations
-    updateInvestmentStrategy(incomeGap, avgAnnualSavings, state.grossIncome, lastSavings.netWorth, retirementTarget);
+    updateInvestmentStrategy(incomeGap, avgAnnualSavings, avgGrossIncome, lastSavings.netWorth, retirementTarget);
 
     updateBreakdownTable(categoryTotals, finalTotal, oneTimeCosts);
     updateCharts(projectionData, categoryTotals, savingsData, incomeData, allocationData);
@@ -4599,6 +4840,13 @@ function updateBreakdownTable(totals, grandTotal, oneTime) {
 }
 
 function updateCharts(data, categoryTotals, savingsData, incomeData = [], allocationData = []) {
+    if (!data || data.length === 0) {
+        console.warn('No data provided to updateCharts');
+        return;
+    }
+
+    console.log('Updating charts with', data.length, 'data points');
+
     const labels = data.map(d => d.year.toString());
     const colors = {
         housing: '#3b82f6',
@@ -4614,7 +4862,12 @@ function updateCharts(data, categoryTotals, savingsData, incomeData = [], alloca
     };
 
     // Stacked Area Chart
-    const stackedCtx = document.getElementById('stackedAreaChart').getContext('2d');
+    const stackedEl = document.getElementById('stackedAreaChart');
+    if (!stackedEl) {
+        console.error('stackedAreaChart canvas not found');
+        return;
+    }
+    const stackedCtx = stackedEl.getContext('2d');
     if (stackedChart) stackedChart.destroy();
 
     stackedChart = new Chart(stackedCtx, {
